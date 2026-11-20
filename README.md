@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3): static graphics with ggplot2 (R) and Seaborn (Python)</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.5.0-blue?style=flat" alt="Version 0.5.0">
+  <img src="https://img.shields.io/badge/version-0.5.1-blue?style=flat" alt="Version 0.5.1">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -34,7 +34,7 @@ Python 3.13 and R 4.6 with ggplot2, pheatmap and readr.
 
 ```sh
 python -m venv .venv
-.venv\Scriptsctivate
+.venv\Scripts\activate
 pip install -r requirements.txt
 
 python scripts/prepare_data.py   # rebuild data/processed from data/raw
