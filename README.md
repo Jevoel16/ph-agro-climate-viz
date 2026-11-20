@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3): static graphics with ggplot2 (R) and Seaborn (Python)</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.5.1-blue?style=flat" alt="Version 0.5.1">
+  <img src="https://img.shields.io/badge/version-0.5.2-blue?style=flat" alt="Version 0.5.2">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -63,7 +63,7 @@ python -m http.server 4112
 
 | Stage | Deliverable | Status |
 | --- | --- | --- |
-| 1. Concept presentation | [Concept paper](stage1-concept/ITD112_IT4D_Group03_ConceptPaper.docx), [slides](stage1-concept/ITD112_IT4D_Group03_ConceptPresentation.pptx) | Drafted; member names, instructor and date still to fill in |
+| 1. Concept presentation | Concept paper and slides (kept outside the repo) | Drafted; member names, instructor and date still to fill in |
 | 2. Data and output presentation | [Dataset](data), [R](r/charts.R) and [Python](python/charts.py) code, [8 charts](outputs), [dashboard](dashboard/index.html) | Done; member names, instructor and date still to fill in |
 | 3. Final case study paper | PDF paper with appendices | Not started |
 
