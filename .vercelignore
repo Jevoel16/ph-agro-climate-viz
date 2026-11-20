@@ -1,0 +1,6 @@
+# Static site only; requirements.txt here makes Vercel look for a Python app
+requirements.txt
+python/
+scripts/
+tests/
+r/

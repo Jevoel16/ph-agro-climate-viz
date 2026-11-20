@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3): static graphics with ggplot2 (R) and Seaborn (Python)</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.6.0-blue?style=flat" alt="Version 0.6.0">
+  <img src="https://img.shields.io/badge/version-0.6.1-blue?style=flat" alt="Version 0.6.1">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -61,7 +61,7 @@ python -m http.server 4112
 
 ## Deploy
 
-Vercel serves the repo as static files, no build step. A push to `main` deploys to `ph-agro-climate-viz.vercel.app`, and [vercel.json](vercel.json) sends `/` to `/dashboard/`. The charts are the committed PNGs in `outputs`, so re-render and commit them before pushing.
+Vercel serves the repo as static files, no build step. A push to `main` deploys to `ph-agro-climate-viz.vercel.app`, and [vercel.json](vercel.json) sets the preset to Other and sends `/` to `/dashboard/`, and [.vercelignore](.vercelignore) leaves out the Python and R files so Vercel doesn't mistake the repo for a Python app. The charts are the committed PNGs in `outputs`, so re-render and commit them before pushing.
 
 ## Stages
 
