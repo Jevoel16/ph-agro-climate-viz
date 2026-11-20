@@ -1,0 +1,385 @@
+province,property,depth,mapped_value,d_factor,target_unit
+Nueva Ecija,bdod,0-5cm,126.0,100,kg/dm³
+Nueva Ecija,bdod,5-15cm,131.0,100,kg/dm³
+Nueva Ecija,bdod,15-30cm,135.0,100,kg/dm³
+Nueva Ecija,cec,0-5cm,255.0,10,cmol(c)/kg
+Nueva Ecija,cec,5-15cm,247.0,10,cmol(c)/kg
+Nueva Ecija,cec,15-30cm,238.0,10,cmol(c)/kg
+Nueva Ecija,clay,0-5cm,374.0,10,%
+Nueva Ecija,clay,5-15cm,379.0,10,%
+Nueva Ecija,clay,15-30cm,447.0,10,%
+Nueva Ecija,nitrogen,0-5cm,179.0,100,g/kg
+Nueva Ecija,nitrogen,5-15cm,139.0,100,g/kg
+Nueva Ecija,nitrogen,15-30cm,92.0,100,g/kg
+Nueva Ecija,phh2o,0-5cm,63.0,10,-
+Nueva Ecija,phh2o,5-15cm,64.0,10,-
+Nueva Ecija,phh2o,15-30cm,65.0,10,-
+Nueva Ecija,sand,0-5cm,163.0,10,%
+Nueva Ecija,sand,5-15cm,163.0,10,%
+Nueva Ecija,sand,15-30cm,146.0,10,%
+Nueva Ecija,silt,0-5cm,463.0,10,%
+Nueva Ecija,silt,5-15cm,458.0,10,%
+Nueva Ecija,silt,15-30cm,408.0,10,%
+Nueva Ecija,soc,0-5cm,229.0,10,g/kg
+Nueva Ecija,soc,5-15cm,158.0,10,g/kg
+Nueva Ecija,soc,15-30cm,97.0,10,g/kg
+Pangasinan,bdod,0-5cm,142.0,100,kg/dm³
+Pangasinan,bdod,5-15cm,147.0,100,kg/dm³
+Pangasinan,bdod,15-30cm,157.0,100,kg/dm³
+Pangasinan,cec,0-5cm,343.0,10,cmol(c)/kg
+Pangasinan,cec,5-15cm,348.0,10,cmol(c)/kg
+Pangasinan,cec,15-30cm,346.0,10,cmol(c)/kg
+Pangasinan,clay,0-5cm,340.0,10,%
+Pangasinan,clay,5-15cm,334.0,10,%
+Pangasinan,clay,15-30cm,339.0,10,%
+Pangasinan,nitrogen,0-5cm,166.0,100,g/kg
+Pangasinan,nitrogen,5-15cm,129.0,100,g/kg
+Pangasinan,nitrogen,15-30cm,87.0,100,g/kg
+Pangasinan,phh2o,0-5cm,64.0,10,-
+Pangasinan,phh2o,5-15cm,64.0,10,-
+Pangasinan,phh2o,15-30cm,65.0,10,-
+Pangasinan,sand,0-5cm,188.0,10,%
+Pangasinan,sand,5-15cm,180.0,10,%
+Pangasinan,sand,15-30cm,184.0,10,%
+Pangasinan,silt,0-5cm,472.0,10,%
+Pangasinan,silt,5-15cm,486.0,10,%
+Pangasinan,silt,15-30cm,477.0,10,%
+Pangasinan,soc,0-5cm,207.0,10,g/kg
+Pangasinan,soc,5-15cm,155.0,10,g/kg
+Pangasinan,soc,15-30cm,112.0,10,g/kg
+Cagayan,bdod,0-5cm,132.0,100,kg/dm³
+Cagayan,bdod,5-15cm,135.0,100,kg/dm³
+Cagayan,bdod,15-30cm,139.0,100,kg/dm³
+Cagayan,cec,0-5cm,201.0,10,cmol(c)/kg
+Cagayan,cec,5-15cm,167.0,10,cmol(c)/kg
+Cagayan,cec,15-30cm,165.0,10,cmol(c)/kg
+Cagayan,clay,0-5cm,344.0,10,%
+Cagayan,clay,5-15cm,366.0,10,%
+Cagayan,clay,15-30cm,382.0,10,%
+Cagayan,nitrogen,0-5cm,266.0,100,g/kg
+Cagayan,nitrogen,5-15cm,165.0,100,g/kg
+Cagayan,nitrogen,15-30cm,125.0,100,g/kg
+Cagayan,phh2o,0-5cm,60.0,10,-
+Cagayan,phh2o,5-15cm,60.0,10,-
+Cagayan,phh2o,15-30cm,61.0,10,-
+Cagayan,sand,0-5cm,344.0,10,%
+Cagayan,sand,5-15cm,329.0,10,%
+Cagayan,sand,15-30cm,313.0,10,%
+Cagayan,silt,0-5cm,312.0,10,%
+Cagayan,silt,5-15cm,305.0,10,%
+Cagayan,silt,15-30cm,305.0,10,%
+Cagayan,soc,0-5cm,278.0,10,g/kg
+Cagayan,soc,5-15cm,209.0,10,g/kg
+Cagayan,soc,15-30cm,129.0,10,g/kg
+Tarlac,bdod,0-5cm,140.0,100,kg/dm³
+Tarlac,bdod,5-15cm,146.0,100,kg/dm³
+Tarlac,bdod,15-30cm,149.0,100,kg/dm³
+Tarlac,cec,0-5cm,316.0,10,cmol(c)/kg
+Tarlac,cec,5-15cm,323.0,10,cmol(c)/kg
+Tarlac,cec,15-30cm,330.0,10,cmol(c)/kg
+Tarlac,clay,0-5cm,378.0,10,%
+Tarlac,clay,5-15cm,367.0,10,%
+Tarlac,clay,15-30cm,351.0,10,%
+Tarlac,nitrogen,0-5cm,163.0,100,g/kg
+Tarlac,nitrogen,5-15cm,119.0,100,g/kg
+Tarlac,nitrogen,15-30cm,93.0,100,g/kg
+Tarlac,phh2o,0-5cm,64.0,10,-
+Tarlac,phh2o,5-15cm,64.0,10,-
+Tarlac,phh2o,15-30cm,65.0,10,-
+Tarlac,sand,0-5cm,194.0,10,%
+Tarlac,sand,5-15cm,198.0,10,%
+Tarlac,sand,15-30cm,202.0,10,%
+Tarlac,silt,0-5cm,429.0,10,%
+Tarlac,silt,5-15cm,434.0,10,%
+Tarlac,silt,15-30cm,448.0,10,%
+Tarlac,soc,0-5cm,195.0,10,g/kg
+Tarlac,soc,5-15cm,158.0,10,g/kg
+Tarlac,soc,15-30cm,89.0,10,g/kg
+Pampanga,bdod,0-5cm,127.0,100,kg/dm³
+Pampanga,bdod,5-15cm,131.0,100,kg/dm³
+Pampanga,bdod,15-30cm,138.0,100,kg/dm³
+Pampanga,cec,0-5cm,303.0,10,cmol(c)/kg
+Pampanga,cec,5-15cm,301.0,10,cmol(c)/kg
+Pampanga,cec,15-30cm,305.0,10,cmol(c)/kg
+Pampanga,clay,0-5cm,384.0,10,%
+Pampanga,clay,5-15cm,399.0,10,%
+Pampanga,clay,15-30cm,424.0,10,%
+Pampanga,nitrogen,0-5cm,230.0,100,g/kg
+Pampanga,nitrogen,5-15cm,154.0,100,g/kg
+Pampanga,nitrogen,15-30cm,129.0,100,g/kg
+Pampanga,phh2o,0-5cm,64.0,10,-
+Pampanga,phh2o,5-15cm,65.0,10,-
+Pampanga,phh2o,15-30cm,66.0,10,-
+Pampanga,sand,0-5cm,213.0,10,%
+Pampanga,sand,5-15cm,203.0,10,%
+Pampanga,sand,15-30cm,194.0,10,%
+Pampanga,silt,0-5cm,403.0,10,%
+Pampanga,silt,5-15cm,398.0,10,%
+Pampanga,silt,15-30cm,382.0,10,%
+Pampanga,soc,0-5cm,222.0,10,g/kg
+Pampanga,soc,5-15cm,179.0,10,g/kg
+Pampanga,soc,15-30cm,110.0,10,g/kg
+Camarines Sur,bdod,0-5cm,130.0,100,kg/dm³
+Camarines Sur,bdod,5-15cm,135.0,100,kg/dm³
+Camarines Sur,bdod,15-30cm,136.0,100,kg/dm³
+Camarines Sur,cec,0-5cm,219.0,10,cmol(c)/kg
+Camarines Sur,cec,5-15cm,258.0,10,cmol(c)/kg
+Camarines Sur,cec,15-30cm,246.0,10,cmol(c)/kg
+Camarines Sur,clay,0-5cm,355.0,10,%
+Camarines Sur,clay,5-15cm,366.0,10,%
+Camarines Sur,clay,15-30cm,396.0,10,%
+Camarines Sur,nitrogen,0-5cm,411.0,100,g/kg
+Camarines Sur,nitrogen,5-15cm,210.0,100,g/kg
+Camarines Sur,nitrogen,15-30cm,147.0,100,g/kg
+Camarines Sur,phh2o,0-5cm,57.0,10,-
+Camarines Sur,phh2o,5-15cm,57.0,10,-
+Camarines Sur,phh2o,15-30cm,57.0,10,-
+Camarines Sur,sand,0-5cm,239.0,10,%
+Camarines Sur,sand,5-15cm,232.0,10,%
+Camarines Sur,sand,15-30cm,226.0,10,%
+Camarines Sur,silt,0-5cm,406.0,10,%
+Camarines Sur,silt,5-15cm,402.0,10,%
+Camarines Sur,silt,15-30cm,378.0,10,%
+Camarines Sur,soc,0-5cm,384.0,10,g/kg
+Camarines Sur,soc,5-15cm,286.0,10,g/kg
+Camarines Sur,soc,15-30cm,146.0,10,g/kg
+Iloilo,bdod,0-5cm,135.0,100,kg/dm³
+Iloilo,bdod,5-15cm,141.0,100,kg/dm³
+Iloilo,bdod,15-30cm,145.0,100,kg/dm³
+Iloilo,cec,0-5cm,189.0,10,cmol(c)/kg
+Iloilo,cec,5-15cm,208.0,10,cmol(c)/kg
+Iloilo,cec,15-30cm,214.0,10,cmol(c)/kg
+Iloilo,clay,0-5cm,382.0,10,%
+Iloilo,clay,5-15cm,396.0,10,%
+Iloilo,clay,15-30cm,421.0,10,%
+Iloilo,nitrogen,0-5cm,393.0,100,g/kg
+Iloilo,nitrogen,5-15cm,209.0,100,g/kg
+Iloilo,nitrogen,15-30cm,111.0,100,g/kg
+Iloilo,phh2o,0-5cm,57.0,10,-
+Iloilo,phh2o,5-15cm,57.0,10,-
+Iloilo,phh2o,15-30cm,58.0,10,-
+Iloilo,sand,0-5cm,234.0,10,%
+Iloilo,sand,5-15cm,227.0,10,%
+Iloilo,sand,15-30cm,218.0,10,%
+Iloilo,silt,0-5cm,384.0,10,%
+Iloilo,silt,5-15cm,377.0,10,%
+Iloilo,silt,15-30cm,361.0,10,%
+Iloilo,soc,0-5cm,353.0,10,g/kg
+Iloilo,soc,5-15cm,248.0,10,g/kg
+Iloilo,soc,15-30cm,120.0,10,g/kg
+Negros Occidental,bdod,0-5cm,131.0,100,kg/dm³
+Negros Occidental,bdod,5-15cm,134.0,100,kg/dm³
+Negros Occidental,bdod,15-30cm,136.0,100,kg/dm³
+Negros Occidental,cec,0-5cm,205.0,10,cmol(c)/kg
+Negros Occidental,cec,5-15cm,203.0,10,cmol(c)/kg
+Negros Occidental,cec,15-30cm,190.0,10,cmol(c)/kg
+Negros Occidental,clay,0-5cm,251.0,10,%
+Negros Occidental,clay,5-15cm,244.0,10,%
+Negros Occidental,clay,15-30cm,256.0,10,%
+Negros Occidental,nitrogen,0-5cm,315.0,100,g/kg
+Negros Occidental,nitrogen,5-15cm,188.0,100,g/kg
+Negros Occidental,nitrogen,15-30cm,119.0,100,g/kg
+Negros Occidental,phh2o,0-5cm,57.0,10,-
+Negros Occidental,phh2o,5-15cm,56.0,10,-
+Negros Occidental,phh2o,15-30cm,56.0,10,-
+Negros Occidental,sand,0-5cm,485.0,10,%
+Negros Occidental,sand,5-15cm,491.0,10,%
+Negros Occidental,sand,15-30cm,482.0,10,%
+Negros Occidental,silt,0-5cm,264.0,10,%
+Negros Occidental,silt,5-15cm,265.0,10,%
+Negros Occidental,silt,15-30cm,262.0,10,%
+Negros Occidental,soc,0-5cm,424.0,10,g/kg
+Negros Occidental,soc,5-15cm,346.0,10,g/kg
+Negros Occidental,soc,15-30cm,200.0,10,g/kg
+Leyte,bdod,0-5cm,120.0,100,kg/dm³
+Leyte,bdod,5-15cm,124.0,100,kg/dm³
+Leyte,bdod,15-30cm,127.0,100,kg/dm³
+Leyte,cec,0-5cm,161.0,10,cmol(c)/kg
+Leyte,cec,5-15cm,127.0,10,cmol(c)/kg
+Leyte,cec,15-30cm,117.0,10,cmol(c)/kg
+Leyte,clay,0-5cm,404.0,10,%
+Leyte,clay,5-15cm,416.0,10,%
+Leyte,clay,15-30cm,435.0,10,%
+Leyte,nitrogen,0-5cm,357.0,100,g/kg
+Leyte,nitrogen,5-15cm,206.0,100,g/kg
+Leyte,nitrogen,15-30cm,136.0,100,g/kg
+Leyte,phh2o,0-5cm,50.0,10,-
+Leyte,phh2o,5-15cm,50.0,10,-
+Leyte,phh2o,15-30cm,51.0,10,-
+Leyte,sand,0-5cm,312.0,10,%
+Leyte,sand,5-15cm,304.0,10,%
+Leyte,sand,15-30cm,295.0,10,%
+Leyte,silt,0-5cm,284.0,10,%
+Leyte,silt,5-15cm,280.0,10,%
+Leyte,silt,15-30cm,270.0,10,%
+Leyte,soc,0-5cm,390.0,10,g/kg
+Leyte,soc,5-15cm,406.0,10,g/kg
+Leyte,soc,15-30cm,247.0,10,g/kg
+Bukidnon,bdod,0-5cm,122.0,100,kg/dm³
+Bukidnon,bdod,5-15cm,122.0,100,kg/dm³
+Bukidnon,bdod,15-30cm,129.0,100,kg/dm³
+Bukidnon,cec,0-5cm,162.0,10,cmol(c)/kg
+Bukidnon,cec,5-15cm,149.0,10,cmol(c)/kg
+Bukidnon,cec,15-30cm,146.0,10,cmol(c)/kg
+Bukidnon,clay,0-5cm,481.0,10,%
+Bukidnon,clay,5-15cm,496.0,10,%
+Bukidnon,clay,15-30cm,522.0,10,%
+Bukidnon,nitrogen,0-5cm,322.0,100,g/kg
+Bukidnon,nitrogen,5-15cm,234.0,100,g/kg
+Bukidnon,nitrogen,15-30cm,141.0,100,g/kg
+Bukidnon,phh2o,0-5cm,56.0,10,-
+Bukidnon,phh2o,5-15cm,56.0,10,-
+Bukidnon,phh2o,15-30cm,56.0,10,-
+Bukidnon,sand,0-5cm,197.0,10,%
+Bukidnon,sand,5-15cm,189.0,10,%
+Bukidnon,sand,15-30cm,175.0,10,%
+Bukidnon,silt,0-5cm,322.0,10,%
+Bukidnon,silt,5-15cm,315.0,10,%
+Bukidnon,silt,15-30cm,303.0,10,%
+Bukidnon,soc,0-5cm,525.0,10,g/kg
+Bukidnon,soc,5-15cm,444.0,10,g/kg
+Bukidnon,soc,15-30cm,229.0,10,g/kg
+Maguindanao,bdod,0-5cm,126.0,100,kg/dm³
+Maguindanao,bdod,5-15cm,129.0,100,kg/dm³
+Maguindanao,bdod,15-30cm,131.0,100,kg/dm³
+Maguindanao,cec,0-5cm,246.0,10,cmol(c)/kg
+Maguindanao,cec,5-15cm,270.0,10,cmol(c)/kg
+Maguindanao,cec,15-30cm,264.0,10,cmol(c)/kg
+Maguindanao,clay,0-5cm,423.0,10,%
+Maguindanao,clay,5-15cm,431.0,10,%
+Maguindanao,clay,15-30cm,426.0,10,%
+Maguindanao,nitrogen,0-5cm,361.0,100,g/kg
+Maguindanao,nitrogen,5-15cm,366.0,100,g/kg
+Maguindanao,nitrogen,15-30cm,308.0,100,g/kg
+Maguindanao,phh2o,0-5cm,53.0,10,-
+Maguindanao,phh2o,5-15cm,53.0,10,-
+Maguindanao,phh2o,15-30cm,53.0,10,-
+Maguindanao,sand,0-5cm,297.0,10,%
+Maguindanao,sand,5-15cm,295.0,10,%
+Maguindanao,sand,15-30cm,307.0,10,%
+Maguindanao,silt,0-5cm,280.0,10,%
+Maguindanao,silt,5-15cm,275.0,10,%
+Maguindanao,silt,15-30cm,267.0,10,%
+Maguindanao,soc,0-5cm,1045.0,10,g/kg
+Maguindanao,soc,5-15cm,1046.0,10,g/kg
+Maguindanao,soc,15-30cm,1048.0,10,g/kg
+Cotabato,bdod,0-5cm,134.0,100,kg/dm³
+Cotabato,bdod,5-15cm,139.0,100,kg/dm³
+Cotabato,bdod,15-30cm,140.0,100,kg/dm³
+Cotabato,cec,0-5cm,229.0,10,cmol(c)/kg
+Cotabato,cec,5-15cm,193.0,10,cmol(c)/kg
+Cotabato,cec,15-30cm,177.0,10,cmol(c)/kg
+Cotabato,clay,0-5cm,373.0,10,%
+Cotabato,clay,5-15cm,384.0,10,%
+Cotabato,clay,15-30cm,410.0,10,%
+Cotabato,nitrogen,0-5cm,325.0,100,g/kg
+Cotabato,nitrogen,5-15cm,253.0,100,g/kg
+Cotabato,nitrogen,15-30cm,134.0,100,g/kg
+Cotabato,phh2o,0-5cm,54.0,10,-
+Cotabato,phh2o,5-15cm,53.0,10,-
+Cotabato,phh2o,15-30cm,53.0,10,-
+Cotabato,sand,0-5cm,314.0,10,%
+Cotabato,sand,5-15cm,302.0,10,%
+Cotabato,sand,15-30cm,279.0,10,%
+Cotabato,silt,0-5cm,313.0,10,%
+Cotabato,silt,5-15cm,314.0,10,%
+Cotabato,silt,15-30cm,311.0,10,%
+Cotabato,soc,0-5cm,619.0,10,g/kg
+Cotabato,soc,5-15cm,571.0,10,g/kg
+Cotabato,soc,15-30cm,455.0,10,g/kg
+South Cotabato,bdod,0-5cm,133.0,100,kg/dm³
+South Cotabato,bdod,5-15cm,139.0,100,kg/dm³
+South Cotabato,bdod,15-30cm,141.0,100,kg/dm³
+South Cotabato,cec,0-5cm,176.0,10,cmol(c)/kg
+South Cotabato,cec,5-15cm,132.0,10,cmol(c)/kg
+South Cotabato,cec,15-30cm,137.0,10,cmol(c)/kg
+South Cotabato,clay,0-5cm,326.0,10,%
+South Cotabato,clay,5-15cm,342.0,10,%
+South Cotabato,clay,15-30cm,345.0,10,%
+South Cotabato,nitrogen,0-5cm,329.0,100,g/kg
+South Cotabato,nitrogen,5-15cm,167.0,100,g/kg
+South Cotabato,nitrogen,15-30cm,135.0,100,g/kg
+South Cotabato,phh2o,0-5cm,55.0,10,-
+South Cotabato,phh2o,5-15cm,55.0,10,-
+South Cotabato,phh2o,15-30cm,55.0,10,-
+South Cotabato,sand,0-5cm,367.0,10,%
+South Cotabato,sand,5-15cm,357.0,10,%
+South Cotabato,sand,15-30cm,347.0,10,%
+South Cotabato,silt,0-5cm,307.0,10,%
+South Cotabato,silt,5-15cm,302.0,10,%
+South Cotabato,silt,15-30cm,308.0,10,%
+South Cotabato,soc,0-5cm,351.0,10,g/kg
+South Cotabato,soc,5-15cm,258.0,10,g/kg
+South Cotabato,soc,15-30cm,125.0,10,g/kg
+Sultan Kudarat,bdod,0-5cm,135.0,100,kg/dm³
+Sultan Kudarat,bdod,5-15cm,139.0,100,kg/dm³
+Sultan Kudarat,bdod,15-30cm,142.0,100,kg/dm³
+Sultan Kudarat,cec,0-5cm,163.0,10,cmol(c)/kg
+Sultan Kudarat,cec,5-15cm,109.0,10,cmol(c)/kg
+Sultan Kudarat,cec,15-30cm,106.0,10,cmol(c)/kg
+Sultan Kudarat,clay,0-5cm,388.0,10,%
+Sultan Kudarat,clay,5-15cm,400.0,10,%
+Sultan Kudarat,clay,15-30cm,430.0,10,%
+Sultan Kudarat,nitrogen,0-5cm,296.0,100,g/kg
+Sultan Kudarat,nitrogen,5-15cm,173.0,100,g/kg
+Sultan Kudarat,nitrogen,15-30cm,118.0,100,g/kg
+Sultan Kudarat,phh2o,0-5cm,53.0,10,-
+Sultan Kudarat,phh2o,5-15cm,53.0,10,-
+Sultan Kudarat,phh2o,15-30cm,53.0,10,-
+Sultan Kudarat,sand,0-5cm,325.0,10,%
+Sultan Kudarat,sand,5-15cm,322.0,10,%
+Sultan Kudarat,sand,15-30cm,304.0,10,%
+Sultan Kudarat,silt,0-5cm,287.0,10,%
+Sultan Kudarat,silt,5-15cm,277.0,10,%
+Sultan Kudarat,silt,15-30cm,266.0,10,%
+Sultan Kudarat,soc,0-5cm,494.0,10,g/kg
+Sultan Kudarat,soc,5-15cm,345.0,10,g/kg
+Sultan Kudarat,soc,15-30cm,301.0,10,g/kg
+Isabela,bdod,0-5cm,133.0,100,kg/dm³
+Isabela,bdod,5-15cm,138.0,100,kg/dm³
+Isabela,bdod,15-30cm,140.0,100,kg/dm³
+Isabela,cec,0-5cm,186.0,10,cmol(c)/kg
+Isabela,cec,5-15cm,175.0,10,cmol(c)/kg
+Isabela,cec,15-30cm,174.0,10,cmol(c)/kg
+Isabela,clay,0-5cm,330.0,10,%
+Isabela,clay,5-15cm,331.0,10,%
+Isabela,clay,15-30cm,343.0,10,%
+Isabela,nitrogen,0-5cm,348.0,100,g/kg
+Isabela,nitrogen,5-15cm,231.0,100,g/kg
+Isabela,nitrogen,15-30cm,176.0,100,g/kg
+Isabela,phh2o,0-5cm,55.0,10,-
+Isabela,phh2o,5-15cm,55.0,10,-
+Isabela,phh2o,15-30cm,55.0,10,-
+Isabela,sand,0-5cm,398.0,10,%
+Isabela,sand,5-15cm,398.0,10,%
+Isabela,sand,15-30cm,392.0,10,%
+Isabela,silt,0-5cm,272.0,10,%
+Isabela,silt,5-15cm,271.0,10,%
+Isabela,silt,15-30cm,265.0,10,%
+Isabela,soc,0-5cm,393.0,10,g/kg
+Isabela,soc,5-15cm,200.0,10,g/kg
+Isabela,soc,15-30cm,134.0,10,g/kg
+Lanao del Sur,bdod,0-5cm,112.0,100,kg/dm³
+Lanao del Sur,bdod,5-15cm,113.0,100,kg/dm³
+Lanao del Sur,bdod,15-30cm,117.0,100,kg/dm³
+Lanao del Sur,cec,0-5cm,228.0,10,cmol(c)/kg
+Lanao del Sur,cec,5-15cm,194.0,10,cmol(c)/kg
+Lanao del Sur,cec,15-30cm,180.0,10,cmol(c)/kg
+Lanao del Sur,clay,0-5cm,397.0,10,%
+Lanao del Sur,clay,5-15cm,393.0,10,%
+Lanao del Sur,clay,15-30cm,433.0,10,%
+Lanao del Sur,nitrogen,0-5cm,466.0,100,g/kg
+Lanao del Sur,nitrogen,5-15cm,375.0,100,g/kg
+Lanao del Sur,nitrogen,15-30cm,197.0,100,g/kg
+Lanao del Sur,phh2o,0-5cm,55.0,10,-
+Lanao del Sur,phh2o,5-15cm,55.0,10,-
+Lanao del Sur,phh2o,15-30cm,55.0,10,-
+Lanao del Sur,sand,0-5cm,319.0,10,%
+Lanao del Sur,sand,5-15cm,318.0,10,%
+Lanao del Sur,sand,15-30cm,302.0,10,%
+Lanao del Sur,silt,0-5cm,284.0,10,%
+Lanao del Sur,silt,5-15cm,289.0,10,%
+Lanao del Sur,silt,15-30cm,265.0,10,%
+Lanao del Sur,soc,0-5cm,751.0,10,g/kg
+Lanao del Sur,soc,5-15cm,534.0,10,g/kg
+Lanao del Sur,soc,15-30cm,590.0,10,g/kg

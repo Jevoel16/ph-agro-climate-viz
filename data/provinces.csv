@@ -1,0 +1,17 @@
+province,psa_name,region,island_group,lat,lon
+Isabela,Isabela,Cagayan Valley,Luzon,16.88,121.60
+Nueva Ecija,Nueva Ecija,Central Luzon,Luzon,15.72,120.90
+Pangasinan,Pangasinan,Ilocos Region,Luzon,15.90,120.45
+Cagayan,Cagayan,Cagayan Valley,Luzon,17.75,121.65
+Tarlac,Tarlac,Central Luzon,Luzon,15.55,120.65
+Pampanga,Pampanga,Central Luzon,Luzon,15.05,120.75
+Camarines Sur,Camarines Sur,Bicol Region,Luzon,13.60,123.25
+Iloilo,Iloilo,Western Visayas,Visayas,10.95,122.60
+Negros Occidental,Negros Occidental,Negros Island Region,Visayas,10.42,122.95
+Leyte,Leyte,Eastern Visayas,Visayas,11.20,124.85
+Bukidnon,Bukidnon,Northern Mindanao,Mindanao,7.90,125.05
+Maguindanao,Maguindanao,BARMM,Mindanao,7.05,124.45
+Cotabato,Cotabato (North Cotabato),SOCCSKSARGEN,Mindanao,7.10,124.85
+South Cotabato,South Cotabato,SOCCSKSARGEN,Mindanao,6.45,124.80
+Sultan Kudarat,Sultan Kudarat,SOCCSKSARGEN,Mindanao,6.80,124.60
+Lanao del Sur,Lanao del Sur,BARMM,Mindanao,7.75,124.35

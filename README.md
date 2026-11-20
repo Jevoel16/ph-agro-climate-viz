@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3): static graphics with ggplot2 (R) and Seaborn (Python)</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.1-blue?style=flat" alt="Version 0.1.1">
+  <img src="https://img.shields.io/badge/version-0.2.0-blue?style=flat" alt="Version 0.2.0">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
