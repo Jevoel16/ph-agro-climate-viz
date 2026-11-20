@@ -1,6 +1,7 @@
 # Static site only; requirements.txt here makes Vercel look for a Python app
-requirements.txt
-python/
-scripts/
-tests/
-r/
+# Leading slash keeps these to the root, so outputs/python and outputs/r still deploy
+/requirements.txt
+/python/
+/scripts/
+/tests/
+/r/
