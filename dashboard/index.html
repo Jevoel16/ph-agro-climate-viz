@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  <title>Agro-climate, soil and crop yield | ITD112 Group 3</title>
+  <meta name="description" content="ITD112 Group 3 Stage 2 dashboard: weather, soil and palay/corn yield for 16 Philippine provinces, 2015-2024, charted in ggplot2 and Seaborn.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="course">ITD112 · Group 3</p>
+      <div class="theme-picker" role="group" aria-label="Theme">
+        <button type="button" data-theme="system" aria-pressed="true" aria-label="System" title="System">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </button>
+        <button type="button" data-theme="light" aria-pressed="false" aria-label="Light" title="Light">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" data-theme="dark" aria-pressed="false" aria-label="Dark" title="Dark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap intro">
+    <p class="kicker">Stage 2: data and output presentation</p>
+    <h1>Agro-climate, soil and crop yield in 16 major palay and corn provinces, 2015–2024</h1>
+    <p class="lede">Ten years of daily weather, soil properties and PSA harvest statistics, drawn four ways in ggplot2 (R) and Seaborn (Python) from the same processed files.</p>
+    <p class="meta">Members: [fill in] · Instructor: [fill in] · Presented: [fill in]</p>
+  </div>
+
+  <nav class="toc" aria-label="Sections">
+    <div class="wrap">
+      <ol>
+        <li><a href="#overview"><span class="num">1</span>Overview</a></li>
+        <li><a href="#dataset"><span class="num">2</span>Dataset</a></li>
+        <li><a href="#preparation"><span class="num">3</span>Preparation</a></li>
+        <li><a href="#eda"><span class="num">4</span>EDA</a></li>
+        <li><a href="#scatter"><span class="num">5</span>Scatterplot</a></li>
+        <li><a href="#line"><span class="num">6</span>Line plot</a></li>
+        <li><a href="#heatmap"><span class="num">7</span>Heatmap</a></li>
+        <li><a href="#cluster"><span class="num">8</span>Cluster map</a></li>
+        <li><a href="#compare"><span class="num">9</span>R vs Python</a></li>
+        <li><a href="#findings"><span class="num">10</span>Findings</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+    <section id="overview" aria-labelledby="overview-h">
+      <p class="section-label">1 · Overview</p>
+      <h2 id="overview-h">What we set out to show</h2>
+      <div class="columns">
+        <div>
+          <h3>Problem</h3>
+          <p>Weather, soil and crop records for Philippine provinces sit with different agencies in different formats, so they are rarely read together. We merged them into one dataset and charted it to see how growing conditions differ between provinces, how they changed over ten years, and how they line up with palay and corn yield.</p>
+        </div>
+        <div>
+          <h3>Research questions</h3>
+          <ol>
+            <li>How do seasonal rainfall, temperature and evapotranspiration relate to palay and corn yield?</li>
+            <li>What trends show in rainfall, temperature and yield from 2015 to 2024, especially in El Niño years?</li>
+            <li>Which weather, soil and yield variables move together?</li>
+            <li>Which provinces group together on standardized climate, soil and yield?</li>
+            <li>How do the ggplot2 and Seaborn versions compare?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="dataset" aria-labelledby="dataset-h">
+      <p class="section-label">2 · Dataset</p>
+      <h2 id="dataset-h">Three public sources, one row per province and year</h2>
+      <ul class="facts">
+        <li><b>16</b><span>provinces (top palay + corn producers)</span></li>
+        <li><b>10</b><span>years, 2015–2024</span></li>
+        <li><b>58,448</b><span>daily weather records</span></li>
+        <li><b>320</b><span>province-crop-year yield rows</span></li>
+      </ul>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
+        <table>
+          <caption>Sources</caption>
+          <thead>
+            <tr><th scope="col">Source</th><th scope="col">Variables</th><th scope="col">Rows × columns</th><th scope="col">Coverage</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text"><a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo Historical Weather API</a></td>
+              <td class="text">Mean, max and min temperature, rainfall, FAO reference evapotranspiration, solar radiation, relative humidity, soil moisture 0–7 cm (all numeric)</td>
+              <td>58,448 × 10</td>
+              <td class="text">Daily, 2015–2024, one point per province</td>
+            </tr>
+            <tr>
+              <td class="text"><a href="https://rest.isric.org/soilgrids/v2.0/docs">ISRIC SoilGrids 2.0</a></td>
+              <td class="text">pH, clay, sand, silt, organic carbon, nitrogen, CEC, bulk density at 0–5, 5–15 and 15–30 cm (numeric)</td>
+              <td>384 × 6</td>
+              <td class="text">Static, one point per province</td>
+            </tr>
+            <tr>
+              <td class="text"><a href="https://openstat.psa.gov.ph">PSA OpenSTAT</a>, tables 0012E4EVCP0 and 0022E4EAHC0</td>
+              <td class="text">Palay and corn production (t) and area harvested (ha) (numeric); province and crop (text)</td>
+              <td>4,360 × 5</td>
+              <td class="text">Annual, all provinces, 2015–2024</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The merged file <code>crop_panel.csv</code> has 320 rows × 25 columns: province, region, island group, crop and year, plus area, production, yield, 8 weather and 8 soil columns.</p>
+    </section>
+
+    <section id="preparation" aria-labelledby="prep-h">
+      <p class="section-label">3 · Preparation</p>
+      <h2 id="prep-h">What we did to the data</h2>
+      <div class="columns">
+        <div>
+          <h3>Acquisition</h3>
+          <p>A Python script queried each API once and saved the replies as CSV, so every chart is reproducible without calling an API again. Each province is represented by one hand-picked point in its main cropland. Two points (Isabela, Sultan Kudarat) were moved after SoilGrids returned no data at the first spot.</p>
+          <h3>Missing values and duplicates</h3>
+          <p>Weather: 0 missing, 0 duplicate days. Soil: 0 missing after the two moves. Yield: 0 missing for the 16 provinces.</p>
+          <h3>Outliers</h3>
+          <p>Yields outside 1.5 × IQR per crop were flagged, not removed. The five flagged rows are all Nueva Ecija palay from 2020 to 2024 (5.9–6.3 t/ha), a real result of the country's most irrigated rice province.</p>
+        </div>
+        <div>
+          <h3>Transformation</h3>
+          <ul>
+            <li>PSA's 2022 split of Maguindanao into del Norte and del Sur was summed back into one province. Negros Occidental's 2024 row under the new Negros Island Region was joined to its earlier series.</li>
+            <li>SoilGrids integers converted to units (pH ÷ 10, g/kg ÷ 10 and so on), then combined into a 0–30 cm mean weighted by layer thickness.</li>
+            <li>Daily weather summed or averaged to months and years. Wet-season rainfall is June to November.</li>
+            <li>Yield = production ÷ area harvested, in t/ha.</li>
+          </ul>
+          <h3>Standardization</h3>
+          <p>For the cluster maps each variable was converted to a z-score (mean 0, SD 1) across the 16 province averages, so millimetres of rain and pH units weigh the same.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="eda" aria-labelledby="eda-h">
+      <p class="section-label">4 · Exploratory data analysis</p>
+      <h2 id="eda-h">Descriptive statistics</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
+        <table>
+          <caption>Province-years, n = 160 (soil values are fixed per province)</caption>
+          <thead>
+            <tr><th scope="col">Variable</th><th scope="col">Unit</th><th scope="col">Mean</th><th scope="col">SD</th><th scope="col">Min</th><th scope="col">Median</th><th scope="col">Max</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Annual rainfall</th><td>mm</td><td>2,875</td><td>883</td><td>1,382</td><td>2,714</td><td>5,773</td></tr>
+            <tr><th scope="row">Wet-season rainfall</th><td>mm</td><td>1,858</td><td>488</td><td>1,021</td><td>1,798</td><td>3,331</td></tr>
+            <tr><th scope="row">Mean temperature</th><td>°C</td><td>26.20</td><td>1.31</td><td>22.24</td><td>26.46</td><td>28.01</td></tr>
+            <tr><th scope="row">Mean daily maximum</th><td>°C</td><td>30.27</td><td>1.77</td><td>25.17</td><td>30.52</td><td>33.05</td></tr>
+            <tr><th scope="row">Reference evapotranspiration</th><td>mm/yr</td><td>1,420</td><td>124</td><td>1,104</td><td>1,414</td><td>1,728</td></tr>
+            <tr><th scope="row">Solar radiation</th><td>MJ/m²/day</td><td>18.17</td><td>0.86</td><td>15.94</td><td>18.22</td><td>20.10</td></tr>
+            <tr><th scope="row">Relative humidity</th><td>%</td><td>82.07</td><td>3.85</td><td>73.99</td><td>82.71</td><td>89.42</td></tr>
+            <tr><th scope="row">Soil moisture, 0–7 cm</th><td>m³/m³</td><td>0.35</td><td>0.05</td><td>0.26</td><td>0.35</td><td>0.47</td></tr>
+            <tr><th scope="row">Palay yield</th><td>t/ha</td><td>4.09</td><td>0.75</td><td>2.47</td><td>4.05</td><td>6.28</td></tr>
+            <tr><th scope="row">Corn yield</th><td>t/ha</td><td>3.92</td><td>1.44</td><td>1.32</td><td>3.96</td><td>7.00</td></tr>
+            <tr><th scope="row">Soil pH (water)</th><td>pH</td><td>5.75</td><td>0.47</td><td>5.05</td><td>5.61</td><td>6.53</td></tr>
+            <tr><th scope="row">Clay, 0–30 cm</th><td>%</td><td>38.64</td><td>5.42</td><td>25.12</td><td>40.07</td><td>50.65</td></tr>
+            <tr><th scope="row">Organic carbon, 0–30 cm</th><td>g/kg</td><td>31.61</td><td>23.07</td><td>12.97</td><td>21.96</td><td>104.68</td></tr>
+            <tr><th scope="row">CEC, 0–30 cm</th><td>cmol(c)/kg</td><td>21.24</td><td>6.77</td><td>11.65</td><td>19.48</td><td>34.62</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Initial observations</h3>
+      <ul>
+        <li>Rainfall varies far more than temperature. Annual totals run from 1,382 mm to 5,773 mm (Lanao del Sur averages 4,669 mm), while mean temperature stays within about 6 °C. Rain peaks in July (365 mm on average) and bottoms out in February (102 mm).</li>
+        <li>Corn yield spreads twice as wide as palay yield (SD 1.44 vs 0.75 t/ha), from 1.36 t/ha in Leyte to 6.72 t/ha in Tarlac.</li>
+        <li>2015 was the driest year in the set (2,118 mm average) and 2022 the wettest (3,677 mm).</li>
+        <li>Maguindanao's organic carbon (104.7 g/kg) is three times the next province. Its point lies by the Liguasan Marsh; the value is kept.</li>
+      </ul>
+    </section>
+
+    <section id="scatter" aria-labelledby="scatter-h">
+      <p class="section-label">5 · Scatterplot</p>
+      <h2 id="scatter-h">Wet-season rainfall barely moves yield</h2>
+      <p><strong>Variables:</strong> wet-season rainfall, June–November (x) against yield in t/ha (y), one point per province, crop and year (n = 320), with a linear fit and 95% band per crop.</p>
+      <figure class="pair" aria-label="Scatterplot in R and Python">
+        <div class="pair-switch" role="group" aria-label="Show chart from" hidden>
+          <button type="button" data-pick="r" aria-pressed="false">R</button>
+          <button type="button" data-pick="python" aria-pressed="false">Python</button>
+        </div>
+        <div class="pair-panels">
+          <figure class="panel" data-tool="r">
+            <figcaption>R <span>· ggplot2 geom_point + geom_smooth</span></figcaption>
+            <a href="../outputs/r/scatter_rain_yield.png"><img src="../outputs/r/scatter_rain_yield.png" width="1500" height="975" loading="lazy" alt="R scatterplot of wet-season rainfall from 1,000 to 3,300 mm against yield from 1.3 to 7 t/ha. Points are spread widely; the palay fit line is flat near 4.1 t/ha and the corn line falls slightly from 4.1 to 3.5 t/ha."></a>
+            <p class="missing">Not rendered yet. Run <code>Rscript r/charts.R</code>.</p>
+          </figure>
+          <figure class="panel" data-tool="python">
+            <figcaption>Python <span>· sns.scatterplot + sns.regplot</span></figcaption>
+            <a href="../outputs/python/scatter_rain_yield.png"><img src="../outputs/python/scatter_rain_yield.png" width="1500" height="975" loading="lazy" alt="Seaborn scatterplot of the same data: palay as green crosses with a flat fit line, corn as gold dots with a slightly falling fit line and a wide confidence band."></a>
+            <p class="missing">Not rendered yet. Run <code>python python/charts.py</code>.</p>
+          </figure>
+        </div>
+      </figure>
+      <h3>Interpretation</h3>
+      <p>Neither crop has a meaningful linear link to wet-season rainfall. For palay r = 0.03 (p = 0.71); for corn r = −0.09 (p = 0.27), about 0.26 t/ha less per extra 1,000 mm. The vertical spread at any rainfall level is much larger than the trend, which points to differences between provinces (irrigation, soil, variety) rather than rain itself. The wettest points, above 2,400 mm, come from six provinces including Lanao del Sur and Negros Occidental, which also have low corn yields.</p>
+      <h3>Comparison</h3>
+      <p>Both show the same points and fits. ggplot2 maps colour and shape in one <code>aes()</code> call and draws the fits with one <code>geom_smooth()</code>. Seaborn needs a separate <code>regplot()</code> per crop to colour each fit, but its bands take the crop colour by default, which makes them easier to tell apart than ggplot2's grey ones.</p>
+    </section>
+
+    <section id="line" aria-labelledby="line-h">
+      <p class="section-label">6 · Line plot</p>
+      <h2 id="line-h">Yields rose over the decade and dipped in El Niño years</h2>
+      <p><strong>Variables:</strong> year (x) against mean yield in t/ha (y) for each island group, faceted by crop. Shaded bands mark the El Niño years 2015–16, 2019 and 2023–24.</p>
+      <figure class="pair" aria-label="Line plot in R and Python">
+        <div class="pair-switch" role="group" aria-label="Show chart from" hidden>
+          <button type="button" data-pick="r" aria-pressed="false">R</button>
+          <button type="button" data-pick="python" aria-pressed="false">Python</button>
+        </div>
+        <div class="pair-panels">
+          <figure class="panel" data-tool="r">
+            <figcaption>R <span>· ggplot2 geom_line + facet_wrap</span></figcaption>
+            <a href="../outputs/r/line_yield_trend.png"><img src="../outputs/r/line_yield_trend.png" width="1500" height="975" loading="lazy" alt="R line plot in two panels, palay and corn. Luzon is highest in both and rises from 4.4 to 4.8 t/ha for palay and 4.9 to 5.3 for corn. Visayas and Mindanao sit lower. Gold bands mark 2015-16, 2019 and 2023-24."></a>
+            <p class="missing">Not rendered yet. Run <code>Rscript r/charts.R</code>.</p>
+          </figure>
+          <figure class="panel" data-tool="python">
+            <figcaption>Python <span>· sns.lineplot + axvspan</span></figcaption>
+            <a href="../outputs/python/line_yield_trend.png"><img src="../outputs/python/line_yield_trend.png" width="1500" height="975" loading="lazy" alt="Seaborn line plot of the same means, with markers on each year and the same gold El Niño bands. Luzon leads both crops; Visayas corn is lowest at 2.3 to 2.8 t/ha."></a>
+            <p class="missing">Not rendered yet. Run <code>python python/charts.py</code>.</p>
+          </figure>
+        </div>
+      </figure>
+      <h3>Trend analysis</h3>
+      <p>Across the 16 provinces, mean palay yield rose from 3.93 t/ha in 2015 to 4.17 in 2024 and corn from 3.77 to 3.93. Luzon stays on top every year (palay 4.6, corn 5.1 t/ha on average); Visayas corn is lowest (2.5 t/ha). Luzon palay gained the most (4.37 to 4.72 t/ha); Visayas palay stayed flat near 3.7.</p>
+      <div class="callout">
+        <p><strong>El Niño years.</strong> 2016 was the low point for Luzon (palay 4.35, corn 4.76 t/ha) and Visayas corn (2.31 t/ha). Luzon corn also fell from 5.31 in 2023 to 5.05 t/ha in 2024. The 2019 event left no clear mark. These dips line up with the drought years but do not prove the drought caused them.</p>
+      </div>
+      <h3>Comparison</h3>
+      <p>ggplot2 needs the means computed first (<code>aggregate()</code>) and the El Niño bands as a data frame for <code>geom_rect()</code>; <code>facet_wrap()</code> then splits the crops in one line. Seaborn averages inside <code>lineplot()</code>, but the facets and bands need a matplotlib loop with <code>axvspan()</code>.</p>
+    </section>
+
+    <section id="heatmap" aria-labelledby="heatmap-h">
+      <p class="section-label">7 · Heatmap</p>
+      <h2 id="heatmap-h">Soil chemistry tracks yield more closely than rainfall does</h2>
+      <p><strong>Variables:</strong> Pearson correlation between 13 weather, soil and yield variables over the 160 province-years.</p>
+      <figure class="pair" aria-label="Heatmap in R and Python">
+        <div class="pair-switch" role="group" aria-label="Show chart from" hidden>
+          <button type="button" data-pick="r" aria-pressed="false">R</button>
+          <button type="button" data-pick="python" aria-pressed="false">Python</button>
+        </div>
+        <div class="pair-panels">
+          <figure class="panel" data-tool="r">
+            <figcaption>R <span>· ggplot2 geom_tile</span></figcaption>
+            <a href="../outputs/r/heatmap_correlation.png"><img src="../outputs/r/heatmap_correlation.png" width="1500" height="975" loading="lazy" alt="R correlation heatmap, 13 by 13, brown for negative and teal for positive. Strongest pairs: corn yield with soil pH 0.85, evapotranspiration with relative humidity minus 0.81."></a>
+            <p class="missing">Not rendered yet. Run <code>Rscript r/charts.R</code>.</p>
+          </figure>
+          <figure class="panel" data-tool="python">
+            <figcaption>Python <span>· sns.heatmap</span></figcaption>
+            <a href="../outputs/python/heatmap_correlation.png"><img src="../outputs/python/heatmap_correlation.png" width="1500" height="975" loading="lazy" alt="Seaborn correlation heatmap with the same 13 variables and identical values, annotated to two decimals."></a>
+            <p class="missing">Not rendered yet. Run <code>python python/charts.py</code>.</p>
+          </figure>
+        </div>
+      </figure>
+      <h3>Colour scale</h3>
+      <p>A diverging brown-to-teal scale (ColorBrewer BrBG) fixed at −1 to 1: teal cells move together, brown cells move in opposite directions, and near-white cells are unrelated. The diverging scale keeps zero in the middle, so sign is readable at a glance.</p>
+      <h3>Interpretation</h3>
+      <ul>
+        <li>Corn yield follows soil pH (r = 0.85) and CEC (0.74) closely. Palay yield follows pH too (0.56) but more weakly.</li>
+        <li>Both yields fall with relative humidity (palay −0.53, corn −0.66) and rise with evapotranspiration (0.47, 0.54). The drier, sunnier plains of Central Luzon drive this.</li>
+        <li>Rainfall is weak against yield (annual −0.30 and −0.43, wet-season near 0), matching the scatterplot.</li>
+        <li>Soil values are fixed per province, so their correlations compare provinces, not years.</li>
+      </ul>
+      <h3>Comparison</h3>
+      <p>The numbers match exactly. Seaborn draws the annotated heatmap in one call from the correlation matrix. ggplot2 has no heatmap function, so the matrix is reshaped to long form and drawn with <code>geom_tile()</code> plus <code>geom_text()</code>, which is more code but gives full control over each layer.</p>
+    </section>
+
+    <section id="cluster" aria-labelledby="cluster-h">
+      <p class="section-label">8 · Cluster map</p>
+      <h2 id="cluster-h">Central Luzon stands apart; the rest split into upland and lowland groups</h2>
+      <p><strong>Variables:</strong> 13 province averages (climate, soil, palay and corn yield), each z-scored. <strong>Method:</strong> hierarchical clustering, Euclidean distance, Ward linkage, on rows and columns.</p>
+      <figure class="pair" aria-label="Cluster map in R and Python">
+        <div class="pair-switch" role="group" aria-label="Show chart from" hidden>
+          <button type="button" data-pick="r" aria-pressed="false">R</button>
+          <button type="button" data-pick="python" aria-pressed="false">Python</button>
+        </div>
+        <div class="pair-panels">
+          <figure class="panel" data-tool="r">
+            <figcaption>R <span>· pheatmap, ward.D2</span></figcaption>
+            <a href="../outputs/r/clustermap_provinces.png"><img src="../outputs/r/clustermap_provinces.png" width="1500" height="975" loading="lazy" alt="R cluster map of 16 provinces by 13 variables with dendrograms. Nueva Ecija, Pampanga, Pangasinan and Tarlac form the top cluster with high yield and pH and low humidity."></a>
+            <p class="missing">Not rendered yet. Run <code>Rscript r/charts.R</code>.</p>
+          </figure>
+          <figure class="panel" data-tool="python">
+            <figcaption>Python <span>· sns.clustermap, ward</span></figcaption>
+            <a href="../outputs/python/clustermap_provinces.png"><img src="../outputs/python/clustermap_provinces.png" width="1500" height="975" loading="lazy" alt="Seaborn cluster map with the same province order and dendrogram as the R version."></a>
+            <p class="missing">Not rendered yet. Run <code>python python/charts.py</code>.</p>
+          </figure>
+        </div>
+      </figure>
+      <h3>Groups (cut at four clusters)</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
+        <table>
+          <thead>
+            <tr><th scope="col">Group</th><th scope="col">Provinces</th><th scope="col">What sets it apart</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="text">Central Luzon plain</td><td class="text">Nueva Ecija, Pampanga, Pangasinan, Tarlac</td><td class="text">Highest yields, highest pH and CEC, low humidity and soil moisture</td></tr>
+            <tr><td class="text">Cool uplands</td><td class="text">Bukidnon, Lanao del Sur</td><td class="text">Lowest temperature and evapotranspiration; Lanao del Sur has the most rain</td></tr>
+            <tr><td class="text">Mindanao lowlands + Leyte</td><td class="text">Maguindanao, Cotabato, South Cotabato, Sultan Kudarat, Leyte</td><td class="text">Low soil pH (5.05–5.50) and below-average corn yield</td></tr>
+            <tr><td class="text">Mixed lowlands</td><td class="text">Isabela, Cagayan, Iloilo, Camarines Sur, Negros Occidental</td><td class="text">Near-average on most variables; Negros Occidental is sandy and wet</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The groups follow landform more than island group: Mindanao provinces fall into two different clusters, and Visayas provinces into two. On the column side, yield, pH, CEC and evapotranspiration cluster together against humidity, soil moisture and rainfall, the same split the heatmap shows.</p>
+      <h3>Comparison</h3>
+      <p>Both tools produced the same tree, since pheatmap's <code>ward.D2</code> and SciPy's <code>ward</code> are the same method. pheatmap draws the whole figure in one call but is a separate package outside ggplot2. Seaborn's <code>clustermap()</code> is built in, but placing the colour bar and fitting long labels took manual layout code.</p>
+    </section>
+
+    <section id="compare" aria-labelledby="compare-h">
+      <p class="section-label">9 · Comparative analysis</p>
+      <h2 id="compare-h">ggplot2 and Seaborn side by side</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
+        <table>
+          <thead>
+            <tr><th scope="col">Aspect</th><th scope="col">ggplot2 (R)</th><th scope="col">Seaborn (Python)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="text">Code structure</td><td class="text">Layers added with <code>+</code>; one grammar for all four charts except the cluster map (pheatmap)</td><td class="text">One function per chart type; matplotlib needed for bands, facets and layout</td></tr>
+            <tr><td class="text">Data shape</td><td class="text">Prefers long data; the correlation matrix had to be reshaped</td><td class="text">Takes wide matrices directly for heatmap and clustermap</td></tr>
+            <tr><td class="text">Defaults</td><td class="text">Clean minimal theme; grey confidence bands; legend outside the plot</td><td class="text">Grid theme; bands in the series colour; legend inside the plot</td></tr>
+            <tr><td class="text">Customization</td><td class="text">Facets, scales and labels in one chain</td><td class="text">Fine control through matplotlib, at the cost of more lines</td></tr>
+            <tr><td class="text">Lines of chart code</td><td class="text">72, including the pheatmap call</td><td class="text">94, including layout fixes for the cluster map</td></tr>
+            <tr><td class="text">Best fit here</td><td class="text">Faceted trend charts and layered annotations</td><td class="text">Correlation heatmaps and cluster maps in one call</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Both read the same CSVs and produce the same numbers, so the choice comes down to workflow. R needed fewer lines overall. R was quicker for the line plot, Python for the heatmap.</p>
+    </section>
+
+    <section id="findings" aria-labelledby="findings-h">
+      <p class="section-label">10 · Preliminary findings</p>
+      <h2 id="findings-h">What the charts show so far</h2>
+      <ol class="findings">
+        <li><strong>Rain alone does not explain yield.</strong> Wet-season rainfall has no significant linear link to palay (r = 0.03) or corn yield (r = −0.09). (Scatterplot)</li>
+        <li><strong>Yields rose over the decade.</strong> Mean palay yield went from 3.93 to 4.17 t/ha and corn from 3.77 to 3.93 t/ha between 2015 and 2024. (Line plot)</li>
+        <li><strong>El Niño years coincide with dips.</strong> 2016 was the lowest year for Luzon palay and corn and for Visayas corn, and Luzon corn fell again in 2024. (Line plot)</li>
+        <li><strong>Soil and dryness go with high yield.</strong> Corn yield correlates with soil pH (0.85) and CEC (0.74) and negatively with humidity (−0.66). (Heatmap)</li>
+        <li><strong>Provinces group by landform.</strong> The four Central Luzon plain provinces form their own cluster with the highest yields; Bukidnon and Lanao del Sur form a cool upland pair. (Cluster map)</li>
+      </ol>
+      <p>Associations here are descriptive. Province-level soil and one weather point per province cannot separate the effect of irrigation, variety or farm practice.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Jevoel16">Sprucetrap</a>.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

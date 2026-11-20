@@ -4,19 +4,19 @@
 <p align="center">ITD112 case study (Group 3): static graphics with ggplot2 (R) and Seaborn (Python)</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.4.0-blue?style=flat" alt="Version 0.4.0">
+  <img src="https://img.shields.io/badge/version-0.5.0-blue?style=flat" alt="Version 0.5.0">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
 <p align="center">
-  <a href="#about">About</a> · <a href="#data-sources">Data sources</a> · <a href="#stages">Stages</a> · <a href="#contributing">Contributing</a> · <a href="#author">Author</a>
+  <a href="#about">About</a> · <a href="#data-sources">Data sources</a> · <a href="#run-it">Run it</a> · <a href="#stages">Stages</a> · <a href="#contributing">Contributing</a> · <a href="#author">Author</a>
 </p>
 
 ---
 
 ## About
 
-A case study for ITD112 – IT4D: Data Visualization Techniques, topic 3 (Agriculture, Environmental Monitoring, and Crop Production). It combines daily weather, soil properties and palay/corn production for about 16 major producing provinces of the Philippines (2015–2024) and shows them with four chart types, scatterplot, line plot, heatmap and cluster map, each built in both ggplot2 and Seaborn.
+A case study for ITD112 – IT4D: Data Visualization Techniques, topic 3 (Agriculture, Environmental Monitoring, and Crop Production). It combines daily weather, soil properties and palay/corn production for the 16 top producing provinces of the Philippines (2015–2024) and shows them with four chart types, scatterplot, line plot, heatmap and cluster map, each built in both ggplot2 and Seaborn.
 
 ## Data sources
 
@@ -26,14 +26,45 @@ A case study for ITD112 – IT4D: Data Visualization Techniques, topic 3 (Agricu
 | [ISRIC SoilGrids 2.0](https://rest.isric.org/soilgrids/v2.0/docs) | Soil pH, texture, organic carbon, nitrogen, CEC, bulk density |
 | [PSA OpenSTAT](https://openstat.psa.gov.ph) | Palay and corn production and area harvested by province |
 
-API responses are fetched once and saved as CSV so the charts can be reproduced.
+API responses are fetched once and saved as CSV so the charts can be reproduced. What was cleaned, merged and why is in [docs/data-preparation.md](docs/data-preparation.md).
+
+## Run it
+
+Python 3.13 and R 4.6 with ggplot2, pheatmap and readr.
+
+```sh
+python -m venv .venv
+.venv\Scriptsctivate
+pip install -r requirements.txt
+
+python scripts/prepare_data.py   # rebuild data/processed from data/raw
+python python/charts.py          # 4 Seaborn PNGs in outputs/python
+Rscript r/charts.R               # 4 ggplot2/pheatmap PNGs in outputs/r
+python -m unittest discover -s tests
+```
+
+`python scripts/fetch_data.py` downloads the raw data again. It is slow (rate limits) and only needed to refresh `data/raw`.
+
+To open the dashboard, serve the project folder and visit `http://localhost:4112/dashboard/`:
+
+```sh
+python -m http.server 4112
+```
+
+| Folder | Contents |
+| --- | --- |
+| `data/raw`, `data/processed` | API downloads as fetched; cleaned CSVs both languages read |
+| `scripts` | Fetch and preparation scripts |
+| `python`, `r` | Chart code for each language |
+| `outputs` | The 8 chart PNGs |
+| `dashboard` | Stage 2 dashboard (static HTML) |
 
 ## Stages
 
 | Stage | Deliverable | Status |
 | --- | --- | --- |
 | 1. Concept presentation | [Concept paper](stage1-concept/ITD112_IT4D_Group03_ConceptPaper.docx), [slides](stage1-concept/ITD112_IT4D_Group03_ConceptPresentation.pptx) | Drafted; member names, instructor and date still to fill in |
-| 2. Data and output presentation | Dataset, R and Python code, 8 charts, HTML dashboard | Not started |
+| 2. Data and output presentation | [Dataset](data), [R](r/charts.R) and [Python](python/charts.py) code, [8 charts](outputs), [dashboard](dashboard/index.html) | Done; member names, instructor and date still to fill in |
 | 3. Final case study paper | PDF paper with appendices | Not started |
 
 ## Contributing
