@@ -9,12 +9,6 @@ export const metadata = {
   description: "Weather, soil and palay/corn yield for 16 Philippine provinces, 2015–2024, with an interactive explorer and a yield model.",
 };
 
-const FOOTER_PAGES = [
-  { href: "/", label: "Overview" },
-  { href: "/model", label: "How the model works" },
-  { href: "/itd112", label: "ITD112 charts" },
-];
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -40,7 +34,6 @@ export default function RootLayout({ children }) {
         </main>
         <footer className="site-footer">
           <div className="wrap">
-            <SiteNav label="About Agro-climate yield" className="" pages={FOOTER_PAGES} />
             <p>
               Built by <a href="https://github.com/Jevoel16">Sprucetrap</a>.
             </p>

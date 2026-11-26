@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3) and ITD105 final project: charts in ggplot2 and Seaborn, a yield model and a Next.js + FastAPI site</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.9.3-blue?style=flat" alt="Version 0.9.3">
+  <img src="https://img.shields.io/badge/version-0.9.4-blue?style=flat" alt="Version 0.9.4">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 

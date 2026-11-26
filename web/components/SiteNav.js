@@ -10,12 +10,12 @@ export const PAGES = [
   { href: "/itd112", label: "ITD112 charts" },
 ];
 
-export default function SiteNav({ label = "Main", className = "site-nav", pages = PAGES }) {
+export default function SiteNav() {
   const pathname = usePathname();
   return (
-    <nav className={className} aria-label={label}>
+    <nav className="site-nav" aria-label="Main">
       <ul>
-        {pages.map((page) => (
+        {PAGES.map((page) => (
           <li key={page.href}>
             <Link href={page.href} aria-current={pathname === page.href ? "page" : undefined}>
               {page.label}
