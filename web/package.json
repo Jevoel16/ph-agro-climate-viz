@@ -1,0 +1,23 @@
+{
+  "name": "ph-agro-climate-web",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "predev": "node scripts/copy-charts.mjs",
+    "dev": "next dev --port 4112",
+    "prebuild": "node scripts/copy-charts.mjs",
+    "build": "next build",
+    "start": "next start --port 4112",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.10.1"
+  }
+}

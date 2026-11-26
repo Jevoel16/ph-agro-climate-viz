@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3): static graphics with ggplot2 (R) and Seaborn (Python)</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.8.0-blue?style=flat" alt="Version 0.8.0">
+  <img src="https://img.shields.io/badge/version-0.9.0-blue?style=flat" alt="Version 0.9.0">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -57,6 +57,14 @@ pip install -r api/requirements.txt
 uvicorn main:app --app-dir api --port 4113
 ```
 
+The site needs Node 26. With the API running, start it on port 4112:
+
+```sh
+cd web
+npm install
+npm run dev
+```
+
 `python scripts/fetch_data.py` downloads the raw data again. It is slow (rate limits) and only needed to refresh `data/raw`.
 
 To open the dashboard, serve the project folder and visit `http://localhost:4112/dashboard/`:
@@ -74,6 +82,7 @@ python -m http.server 4112
 | `ml` | Yield model training, see [docs/model.md](docs/model.md) |
 | `api` | FastAPI app over the cached results; `api/data` holds the JSON |
 | `dashboard` | Stage 2 dashboard (static HTML) |
+| `web` | Next.js site: overview, explorer, model, what-if and the ITD112 charts |
 
 ## Deploy
 
