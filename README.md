@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3) and ITD105 final project: charts in ggplot2 and Seaborn, a yield model and a Next.js + FastAPI site</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.9.4-blue?style=flat" alt="Version 0.9.4">
+  <img src="https://img.shields.io/badge/version-0.9.5-blue?style=flat" alt="Version 0.9.5">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -92,10 +92,10 @@ Two Vercel projects from this repo, both deployed on push to `main`:
 
 | Project | Root directory | Env keys |
 | --- | --- | --- |
-| Site | `web` (Next.js preset) | `NEXT_PUBLIC_API_URL` |
-| API | `api` (FastAPI preset) | `ALLOWED_ORIGINS` |
+| Site | `web` (Next.js preset, Node 26) | `NEXT_PUBLIC_API_URL` |
+| API | `api` (FastAPI preset, Python 3.13 from `api/.python-version`) | `ALLOWED_ORIGINS`, `ALLOWED_ORIGIN_REGEX` |
 
-Keep "Include files outside the root directory" on for the site, since the build copies the PNGs from `outputs`. Key formats are in [.env.example](.env.example). For a presentation, run both locally and nothing needs the internet.
+Deploy the API first, since the site's build fails without `NEXT_PUBLIC_API_URL`. Keep "Include files outside the root directory" on for the site: the build copies the PNGs from `outputs` and stops if it can't find them. `ALLOWED_ORIGIN_REGEX` lets the site's preview deploys call the API. Key formats are in [.env.example](.env.example). For a presentation, run both locally and nothing needs the internet.
 
 ## Stages
 

@@ -83,12 +83,16 @@ def error(status, code, message):
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
 
 
+def cors_settings(env):
+    return {
+        "allow_origins": env.get("ALLOWED_ORIGINS", "http://localhost:4112").split(","),
+        # Vercel preview URLs change per deploy, so they're matched by pattern
+        "allow_origin_regex": env.get("ALLOWED_ORIGIN_REGEX") or None,
+    }
+
+
 app = FastAPI(title="Agro-climate yield API")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=os.environ.get("ALLOWED_ORIGINS", "http://localhost:4112").split(","),
-    allow_methods=["GET"],
-)
+app.add_middleware(CORSMiddleware, allow_methods=["GET"], **cors_settings(os.environ))
 
 
 @app.exception_handler(NotFound)

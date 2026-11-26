@@ -1,3 +1,4 @@
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -45,6 +46,18 @@ class WhatIfTest(unittest.TestCase):
             main.whatif_cell("Isabela", "Palay", 15, 0.0)
         with self.assertRaises(main.Invalid):
             main.whatif_cell("Isabela", "Palay", 0, 0.7)
+
+
+class CorsTest(unittest.TestCase):
+    def test_local_default_has_no_pattern(self):
+        settings = main.cors_settings({})
+        self.assertEqual(settings["allow_origins"], ["http://localhost:4112"])
+        self.assertIsNone(settings["allow_origin_regex"])
+
+    def test_pattern_matches_previews_but_not_other_sites(self):
+        pattern = main.cors_settings({"ALLOWED_ORIGIN_REGEX": r"https://ph-agro-climate-viz-.*\.vercel\.app"})["allow_origin_regex"]
+        self.assertTrue(re.fullmatch(pattern, "https://ph-agro-climate-viz-git-main-jevoel16.vercel.app"))
+        self.assertIsNone(re.fullmatch(pattern, "https://ph-agro-climate-viz-x.vercel.app.evil.com"))
 
 
 if __name__ == "__main__":

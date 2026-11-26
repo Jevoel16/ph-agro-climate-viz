@@ -8,6 +8,12 @@ export function errorMessage(body, status) {
   return body?.error?.message ?? `The API answered with status ${status}.`;
 }
 
+export function offlineMessage(url) {
+  return url.includes("localhost")
+    ? `Couldn't reach the API at ${url}. Start it with uvicorn, then retry.`
+    : "Couldn't reach the API. Try again in a moment.";
+}
+
 export function useApi(path) {
   const [state, dispatch] = useReducer(transition, initialState);
   const [attempt, setAttempt] = useState(0);
@@ -27,7 +33,7 @@ export function useApi(path) {
         const offline = error instanceof TypeError;
         dispatch({
           type: EVENT.REJECT,
-          error: offline ? `Couldn't reach the API at ${API_URL}. Start it with uvicorn, then retry.` : error.message,
+          error: offline ? offlineMessage(API_URL) : error.message,
         });
       });
     return () => controller.abort();
