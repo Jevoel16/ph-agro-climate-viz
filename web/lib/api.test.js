@@ -1,8 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { offlineMessage } from "./api.js";
+import { errorMessage } from "./api.js";
 
-test("offline message tells you to start uvicorn only for a local API", () => {
-  assert.match(offlineMessage("http://localhost:4113"), /uvicorn/);
-  assert.doesNotMatch(offlineMessage("https://ph-agro-climate-api.vercel.app"), /uvicorn|vercel\.app/);
+test("error message prefers the API's own message", () => {
+  assert.equal(errorMessage({ error: { message: "No province named 'X'." } }, 404, true), "No province named 'X'.");
+});
+
+test("an empty error body in dev means uvicorn isn't running", () => {
+  assert.match(errorMessage(null, 500, true), /uvicorn/);
+  assert.doesNotMatch(errorMessage(null, 500, false), /uvicorn/);
 });

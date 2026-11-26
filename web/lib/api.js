@@ -2,16 +2,15 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
 import { EVENT, initialState, transition } from "./fetch-state.js";
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4113";
+// Same origin everywhere: Vercel routes /api to FastAPI, and next dev proxies it to uvicorn
+export const API_URL = "/api";
 
-export function errorMessage(body, status) {
-  return body?.error?.message ?? `The API answered with status ${status}.`;
-}
-
-export function offlineMessage(url) {
-  return url.includes("localhost")
-    ? `Couldn't reach the API at ${url}. Start it with uvicorn, then retry.`
-    : "Couldn't reach the API. Try again in a moment.";
+export function errorMessage(body, status, dev = process.env.NODE_ENV === "development") {
+  if (body?.error?.message) return body.error.message;
+  // With no JSON body the dev proxy couldn't reach uvicorn
+  return dev && !body
+    ? `Couldn't reach the API. Start it with uvicorn on port 4113, then retry.`
+    : `The API answered with status ${status}.`;
 }
 
 export function useApi(path) {
@@ -33,7 +32,7 @@ export function useApi(path) {
         const offline = error instanceof TypeError;
         dispatch({
           type: EVENT.REJECT,
-          error: offline ? offlineMessage(API_URL) : error.message,
+          error: offline ? "Couldn't reach the API. Check your connection, then retry." : error.message,
         });
       });
     return () => controller.abort();

@@ -1,11 +1,9 @@
 """Read-only API over the cached results in api/data. Nothing here trains or runs a model."""
 import json
-import os
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import APIRouter, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
@@ -83,16 +81,9 @@ def error(status, code, message):
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
 
 
-def cors_settings(env):
-    return {
-        "allow_origins": env.get("ALLOWED_ORIGINS", "http://localhost:4112").split(","),
-        # Vercel preview URLs change per deploy, so they're matched by pattern
-        "allow_origin_regex": env.get("ALLOWED_ORIGIN_REGEX") or None,
-    }
-
-
 app = FastAPI(title="Agro-climate yield API")
-app.add_middleware(CORSMiddleware, allow_methods=["GET"], **cors_settings(os.environ))
+# Vercel passes the full /api/... path to this service, so every route lives under /api
+api = APIRouter(prefix="/api")
 
 
 @app.exception_handler(NotFound)
@@ -116,46 +107,49 @@ async def http_error(_request: Request, exc: HTTPException):
     return error(exc.status_code, "not_found" if exc.status_code == 404 else "error", str(exc.detail))
 
 
-@app.get("/health")
+@api.get("/health")
 def health():
     return {"status": "ok", "trained": RUN["trained"]}
 
 
-@app.get("/run")
+@api.get("/run")
 def run():
     return RUN
 
 
-@app.get("/provinces")
+@api.get("/provinces")
 def provinces():
     return EXPLORER["provinces"]
 
 
-@app.get("/panel")
+@api.get("/panel")
 def panel(province: str | None = None, crop: str | None = None):
     return panel_rows(province, crop)
 
 
-@app.get("/monthly")
+@api.get("/monthly")
 def monthly(province: str):
     return monthly_rows(province)
 
 
-@app.get("/correlation")
+@api.get("/correlation")
 def correlation():
     return EXPLORER["correlation"]
 
 
-@app.get("/model")
+@api.get("/model")
 def model():
     return MODEL
 
 
-@app.get("/whatif/grid")
+@api.get("/whatif/grid")
 def whatif_grid():
     return {"rain_steps": WHATIF["rain_steps"], "temp_steps": WHATIF["temp_steps"]}
 
 
-@app.get("/whatif")
+@api.get("/whatif")
 def whatif(province: str, crop: str, rain_pct: int = 0, temp_delta: float = 0.0):
     return whatif_cell(province, crop, rain_pct, temp_delta)
+
+
+app.include_router(api)

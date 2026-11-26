@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3) and ITD105 final project: charts in ggplot2 and Seaborn, a yield model and a Next.js + FastAPI site</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.9.5-blue?style=flat" alt="Version 0.9.5">
+  <img src="https://img.shields.io/badge/version-0.10.0-blue?style=flat" alt="Version 0.10.0">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -88,14 +88,7 @@ python -m http.server 4114
 
 ## Deploy
 
-Two Vercel projects from this repo, both deployed on push to `main`:
-
-| Project | Root directory | Env keys |
-| --- | --- | --- |
-| Site | `web` (Next.js preset, Node 26) | `NEXT_PUBLIC_API_URL` |
-| API | `api` (FastAPI preset, Python 3.13 from `api/.python-version`) | `ALLOWED_ORIGINS`, `ALLOWED_ORIGIN_REGEX` |
-
-Deploy the API first, since the site's build fails without `NEXT_PUBLIC_API_URL`. Keep "Include files outside the root directory" on for the site: the build copies the PNGs from `outputs` and stops if it can't find them. `ALLOWED_ORIGIN_REGEX` lets the site's preview deploys call the API. Key formats are in [.env.example](.env.example). For a presentation, run both locally and nothing needs the internet.
+One Vercel project at the repo root, deployed on push to `main`. [vercel.json](vercel.json) uses Vercel Services: `web` (Next.js, Node 26) serves the pages and `api` (FastAPI, Python 3.13 from `api/.python-version`) answers `/api/*` on the same domain. In Vercel, set Root Directory to the repo root and the framework preset to Services. There are no environment variables to set. For a presentation, run both locally and nothing needs the internet.
 
 ## Stages
 

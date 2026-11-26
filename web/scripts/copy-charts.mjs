@@ -9,9 +9,9 @@ const target = join(root, "web", "public", "itd112");
 for (const tool of ["r", "python"]) {
   const source = join(root, "outputs", tool);
   if (!existsSync(source)) {
-    // On Vercel this means the root-directory setting hides outputs/, so fail rather than deploy empty panels
+    // On Vercel, fail rather than deploy empty panels
     if (process.env.VERCEL) {
-      console.error(`copy-charts: ${source} is missing. Turn on "Include files outside the root directory" in Vercel.`);
+      console.error(`copy-charts: ${source} is missing, so the build can't include the ITD112 charts.`);
       process.exit(1);
     }
     console.warn(`copy-charts: ${source} is missing, the ITD112 page will show empty panels`);
