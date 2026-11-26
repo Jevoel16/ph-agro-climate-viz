@@ -1,10 +1,10 @@
 <a id="top"></a>
 
 <h1 align="center">Agro-Climate, Soil and Crop Production in the Philippines</h1>
-<p align="center">ITD112 case study (Group 3): static graphics with ggplot2 (R) and Seaborn (Python)</p>
+<p align="center">ITD112 case study (Group 3) and ITD105 final project: charts in ggplot2 and Seaborn, a yield model and a Next.js + FastAPI site</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.9.0-blue?style=flat" alt="Version 0.9.0">
+  <img src="https://img.shields.io/badge/version-0.9.1-blue?style=flat" alt="Version 0.9.1">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -17,6 +17,8 @@
 ## About
 
 A case study for ITD112 – IT4D: Data Visualization Techniques, topic 3 (Agriculture, Environmental Monitoring, and Crop Production). It combines daily weather, soil properties and palay/corn production for the 16 top producing provinces of the Philippines (2015–2024) and shows them with four chart types, scatterplot, line plot, heatmap and cluster map, each built in both ggplot2 and Seaborn.
+
+For ITD105 the same data trains a yield model, and a Next.js site with a FastAPI backend lets you explore the data, check how the model did on 2023–2024 and try what-if rain and temperature changes.
 
 ## Data sources
 
@@ -67,10 +69,10 @@ npm run dev
 
 `python scripts/fetch_data.py` downloads the raw data again. It is slow (rate limits) and only needed to refresh `data/raw`.
 
-To open the dashboard, serve the project folder and visit `http://localhost:4112/dashboard/`:
+To open the dashboard, serve the project folder and visit `http://localhost:4114/dashboard/`:
 
 ```sh
-python -m http.server 4112
+python -m http.server 4114
 ```
 
 | Folder | Contents |
@@ -86,7 +88,14 @@ python -m http.server 4112
 
 ## Deploy
 
-Vercel serves the repo as static files, no build step. A push to `main` deploys to `ph-agro-climate-viz.vercel.app`, and [vercel.json](vercel.json) sets the preset to Other and sends `/` to `/dashboard/`, and [.vercelignore](.vercelignore) leaves out the Python and R files so Vercel doesn't mistake the repo for a Python app. The charts are the committed PNGs in `outputs`, so re-render and commit them before pushing.
+Two Vercel projects from this repo, both deployed on push to `main`:
+
+| Project | Root directory | Env keys |
+| --- | --- | --- |
+| Site | `web` (Next.js preset) | `NEXT_PUBLIC_API_URL` |
+| API | `api` (FastAPI preset) | `ALLOWED_ORIGINS` |
+
+Keep "Include files outside the root directory" on for the site, since the build copies the PNGs from `outputs`. Key formats are in [.env.example](.env.example). For a presentation, run both locally and nothing needs the internet.
 
 ## Stages
 
@@ -95,6 +104,7 @@ Vercel serves the repo as static files, no build step. A push to `main` deploys 
 | 1. Concept presentation | Concept paper and slides (kept outside the repo) | Drafted; member names, instructor and date still to fill in |
 | 2. Data and output presentation | [Dataset](data), [R](r/charts.R) and [Python](python/charts.py) code, [8 charts](outputs), [dashboard](dashboard/index.html) | Done; member names, instructor and date still to fill in |
 | 3. Final case study paper | PDF paper with appendices | Not started |
+| ITD105 final | [Model](docs/model.md), [API](docs/api.md) and [site](web) | Built; not deployed yet |
 
 ## Contributing
 

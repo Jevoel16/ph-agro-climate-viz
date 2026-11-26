@@ -12,3 +12,4 @@ ml/artifacts/
 node_modules/
 .next/
 web/public/itd112/
+web/AGENTS.md
