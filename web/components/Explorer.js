@@ -41,7 +41,7 @@ function RainScatter({ rows, province }) {
     <ResponsiveContainer>
       <ScatterChart margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
         {grid}
-        <XAxis dataKey="rain_wet_mm" type="number" name="Wet-season rain (mm)" tick={tick} domain={[0, "auto"]} />
+        <XAxis dataKey="rain_wet_mm" type="number" name="Wet-season rain (mm)" tick={tick} domain={["auto", "auto"]} />
         <YAxis dataKey="yield_t_ha" type="number" name="Yield (t/ha)" tick={tick} width={36} domain={[0, "auto"]} />
         <ZAxis range={[36, 36]} />
         <Tooltip {...tooltip} cursor={{ strokeDasharray: "3 3" }} />
