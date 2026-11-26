@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3) and ITD105 final project: charts in ggplot2 and Seaborn, a yield model and a Next.js + FastAPI site</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.10.0-blue?style=flat" alt="Version 0.10.0">
+  <img src="https://img.shields.io/badge/version-0.11.0-blue?style=flat" alt="Version 0.11.0">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -84,7 +84,7 @@ python -m http.server 4114
 | `ml` | Yield model training, see [docs/model.md](docs/model.md) |
 | `api` | FastAPI app over the cached results; `api/data` holds the JSON |
 | `dashboard` | Stage 2 dashboard (static HTML) |
-| `web` | Next.js site: overview, explorer, model, what-if and the ITD112 charts |
+| `web` | Next.js site: overview, explorer, model, what-if and the ITD112 charts with interpretations, R vs Python comparison and findings |
 
 ## Deploy
 
