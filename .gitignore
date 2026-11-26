@@ -8,3 +8,7 @@ __pycache__/
 .Rhistory
 .RData
 ~$*
+ml/artifacts/
+node_modules/
+.next/
+web/public/itd112/

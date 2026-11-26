@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3): static graphics with ggplot2 (R) and Seaborn (Python)</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.6.2-blue?style=flat" alt="Version 0.6.2">
+  <img src="https://img.shields.io/badge/version-0.7.0-blue?style=flat" alt="Version 0.7.0">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -43,6 +43,13 @@ Rscript r/charts.R               # 4 ggplot2/pheatmap PNGs in outputs/r
 python -m unittest discover -s tests
 ```
 
+The yield models for ITD105 train once and save every result as JSON in `api/data`, so nothing trains during a demo. To retrain:
+
+```sh
+pip install -r ml/requirements.txt
+python ml/train.py               # writes api/data/*.json, about 20 s
+```
+
 `python scripts/fetch_data.py` downloads the raw data again. It is slow (rate limits) and only needed to refresh `data/raw`.
 
 To open the dashboard, serve the project folder and visit `http://localhost:4112/dashboard/`:
@@ -57,6 +64,8 @@ python -m http.server 4112
 | `scripts` | Fetch and preparation scripts |
 | `python`, `r` | Chart code for each language |
 | `outputs` | The 8 chart PNGs |
+| `ml` | Yield model training, see [docs/model.md](docs/model.md) |
+| `api/data` | Cached model results and explorer tables |
 | `dashboard` | Stage 2 dashboard (static HTML) |
 
 ## Deploy
