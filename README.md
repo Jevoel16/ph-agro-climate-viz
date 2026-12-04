@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3) and ITD105 final project: charts in ggplot2 and Seaborn, a yield model and a Next.js + FastAPI site</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.11.2-blue?style=flat" alt="Version 0.11.2">
+  <img src="https://img.shields.io/badge/version-0.11.3-blue?style=flat" alt="Version 0.11.3">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -96,8 +96,8 @@ One Vercel project at the repo root, deployed on push to `main`. [vercel.json](v
 
 | Stage | Deliverable | Status |
 | --- | --- | --- |
-| 1. Concept presentation | Concept paper and slides (kept outside the repo) | Drafted; member names, instructor and date still to fill in |
-| 2. Data and output presentation | [Dataset](data), [R](r/charts.R) and [Python](python/charts.py) code, [8 charts](outputs), [dashboard](dashboard/index.html) | Done; member names, instructor and date still to fill in |
+| 1. Concept presentation | Concept paper and slides (kept outside the repo) | Presented November 28, 2026 |
+| 2. Data and output presentation | [Dataset](data), [R](r/charts.R) and [Python](python/charts.py) code, [8 charts](outputs), [dashboard](dashboard/index.html) | Done |
 | 3. Final case study paper | PDF paper with appendices | Not started |
 | ITD105 final | [Model](docs/model.md), [API](docs/api.md) and [site](web) | Done; live at [itd112.jevoelorbilla.dev](https://itd112.jevoelorbilla.dev/) |
 

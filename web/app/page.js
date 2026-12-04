@@ -10,7 +10,7 @@ export default function Home() {
           Ten years of daily weather, soil properties and PSA harvest statistics in one dataset, with an explorer to
           browse it and a model that predicts yield from it.
         </p>
-        <p className="meta">Members: [fill in] · Instructor: [fill in] · Presented: [fill in]</p>
+        <p className="meta">Members: Orbilla, Saragoza, Sayson, Pulido, Quinit, Fortich, Kibra · Instructor: Johnny Boy L. Curaza · Presented: November 28, 2026</p>
       </div>
 
       <section aria-labelledby="problem-h">
