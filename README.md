@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3) and ITD105 final project: charts in ggplot2 and Seaborn, a yield model and a Next.js + FastAPI site</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.11.1-blue?style=flat" alt="Version 0.11.1">
+  <img src="https://img.shields.io/badge/version-0.11.2-blue?style=flat" alt="Version 0.11.2">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -88,6 +88,8 @@ python -m http.server 4114
 
 ## Deploy
 
+The site is live at [itd112.jevoelorbilla.dev](https://itd112.jevoelorbilla.dev/), with the API under [/api](https://itd112.jevoelorbilla.dev/api/health).
+
 One Vercel project at the repo root, deployed on push to `main`. [vercel.json](vercel.json) uses Vercel Services: `web` (Next.js, Node 26) serves the pages and `api` (FastAPI, Python 3.13 from `api/.python-version`) answers `/api/*` on the same domain. In Vercel, set Root Directory to the repo root and the framework preset to Services. There are no environment variables to set. For a presentation, run both locally and nothing needs the internet.
 
 ## Stages
@@ -97,7 +99,7 @@ One Vercel project at the repo root, deployed on push to `main`. [vercel.json](v
 | 1. Concept presentation | Concept paper and slides (kept outside the repo) | Drafted; member names, instructor and date still to fill in |
 | 2. Data and output presentation | [Dataset](data), [R](r/charts.R) and [Python](python/charts.py) code, [8 charts](outputs), [dashboard](dashboard/index.html) | Done; member names, instructor and date still to fill in |
 | 3. Final case study paper | PDF paper with appendices | Not started |
-| ITD105 final | [Model](docs/model.md), [API](docs/api.md) and [site](web) | Built; not deployed yet |
+| ITD105 final | [Model](docs/model.md), [API](docs/api.md) and [site](web) | Done; live at [itd112.jevoelorbilla.dev](https://itd112.jevoelorbilla.dev/) |
 
 ## Contributing
 
