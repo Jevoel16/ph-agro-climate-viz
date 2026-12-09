@@ -17,13 +17,13 @@ Errors always look like this, with status 404 for an unknown province or route a
 
 ## GET /api/health
 ```json
-{ "status": "ok", "trained": "2026-11-26" }
+{ "status": "ok", "trained": "2026-12-09" }
 ```
 
 ## GET /api/run
-Training date, seed, row count and test years.
+Training date, number of seeds, reference seed, row count and test years.
 ```json
-{ "trained": "2026-11-26", "seed": 42, "rows": 320, "test_years": [2023, 2024] }
+{ "trained": "2026-12-09", "seeds": 100, "reference_seed": 42, "rows": 320, "test_years": [2023, 2024] }
 ```
 
 ## GET /api/provinces
@@ -52,13 +52,14 @@ Pearson r over the 160 province-years, in the order of `variables`.
 ```
 
 ## GET /api/model
-Everything from training: per crop the best model, metrics for all four models, test-year predictions and permutation importance.
+Everything from training: per crop the best model, metrics for all four models (mean and SD over the seeds), mean test-year predictions and permutation importance of the seed 42 model.
 ```json
 { "crops": { "Palay": { "best": "forest", "train_rows": 128, "test_rows": 32,
-  "metrics": [{ "model": "forest", "name": "Random forest", "mae": 0.158, "rmse": 0.19, "r2": 0.941 }],
+  "metrics": [{ "model": "forest", "name": "Random forest", "mae": 0.157, "mae_sd": 0.002,
+    "rmse": 0.189, "rmse_sd": 0.003, "r2": 0.941, "r2_sd": 0.002 }],
   "predictions": [{ "province": "Isabela", "year": 2023, "actual": 4.9, "baseline": 4.6, "forest": 4.8 }],
   "importance": [{ "feature": "soil_soc_gkg", "label": "Organic carbon", "mean": 0.4273, "std": 0.05 }] } },
-  "seed": 42, "test_years": [2023, 2024], "features": [], "model_names": {} }
+  "seeds": 100, "reference_seed": 42, "test_years": [2023, 2024], "features": [], "model_names": {} }
 ```
 
 ## GET /api/whatif/grid

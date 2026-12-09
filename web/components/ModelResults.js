@@ -12,7 +12,13 @@ import CropSwitch from "./CropSwitch.js";
 const tick = { fill: "var(--muted)" };
 const tooltip = { contentStyle: { background: "var(--surface)", border: "1px solid var(--line)", color: "var(--ink)" } };
 
-function Metrics({ info, crop }) {
+// Baseline and ridge have no randomness, so their spread is 0 and shows no ±
+function score(m, key) {
+  const sd = m[`${key}_sd`];
+  return sd ? `${m[key].toFixed(3)} ± ${sd.toFixed(3)}` : m[key].toFixed(3);
+}
+
+function Metrics({ info, crop, seeds }) {
   const baseline = info.metrics.find((m) => m.model === "baseline");
   const best = info.metrics.find((m) => m.model === info.best);
   const gain = 1 - best.rmse / baseline.rmse;
@@ -25,7 +31,7 @@ function Metrics({ info, crop }) {
       </p>
       <div className="table-scroll">
         <table>
-          <caption>Test years 2023–2024, {info.test_rows} rows (t/ha)</caption>
+          <caption>Test years 2023–2024, {info.test_rows} rows (t/ha), mean ± SD over {seeds} runs</caption>
           <thead>
             <tr>
               <th scope="col">Model</th>
@@ -38,14 +44,23 @@ function Metrics({ info, crop }) {
             {info.metrics.map((m) => (
               <tr key={m.model} className={m.model === info.best ? "best" : undefined}>
                 <td>{m.name}{m.model === info.best ? " (used)" : ""}</td>
-                <td>{m.mae.toFixed(3)}</td>
-                <td>{m.rmse.toFixed(3)}</td>
-                <td>{m.r2.toFixed(3)}</td>
+                <td>{score(m, "mae")}</td>
+                <td>{score(m, "rmse")}</td>
+                <td>{score(m, "r2")}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <dl className="terms">
+        <div><dt>MAE</dt><dd>The average miss, in t/ha. Lower is better.</dd></div>
+        <div><dt>RMSE</dt><dd>Like MAE, but big misses count extra. The models are ranked on it.</dd></div>
+        <div><dt>R²</dt><dd>How much of the difference in yield between rows the model explains. 1 is perfect.</dd></div>
+        <div><dt>±</dt><dd>
+          The random forest and gradient boosting were trained {seeds} times with different random seeds. The number
+          is the average, and ± is how much it moved between runs.
+        </dd></div>
+      </dl>
     </>
   );
 }
@@ -99,7 +114,7 @@ export default function ModelResults() {
         <CropSwitch value={crop} onChange={setCrop} />
         {run.status === STATUS.SUCCESS && (
           <p className="meta">
-            Results from the training run on {run.data.trained}, seed {run.data.seed}.
+            Trained on {run.data.trained}, scores averaged over {run.data.seeds} runs.
           </p>
         )}
       </div>
@@ -111,7 +126,7 @@ export default function ModelResults() {
             <>
               <section aria-labelledby="metrics-h">
                 <h2 id="metrics-h">How close the predictions got</h2>
-                <Metrics info={info} crop={crop} />
+                <Metrics info={info} crop={crop} seeds={data.seeds} />
               </section>
               <section aria-labelledby="charts-h">
                 <h2 id="charts-h">{name}, {crop.toLowerCase()}</h2>
@@ -121,7 +136,7 @@ export default function ModelResults() {
                     <div className="chart-body tall"><ActualVsPredicted info={info} name={name} /></div>
                   </figure>
                   <figure className="chart">
-                    <figcaption>Feature importance <span>· permutation, 20 shuffles</span></figcaption>
+                    <figcaption>Feature importance <span>· permutation, 20 shuffles, seed {data.reference_seed} model</span></figcaption>
                     <div className="chart-body tall"><Importance info={info} /></div>
                     <p className="chart-note">
                       Soil is fixed per province, so a high soil score mostly means the model is recognising the province.

@@ -2,6 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ml"))
@@ -40,6 +41,32 @@ class ScoresTest(unittest.TestCase):
         result = train.scores([1, 2, 3], [2, 3, 4])
         self.assertEqual(result["mae"], 1.0)
         self.assertEqual(result["rmse"], 1.0)
+
+
+class SummarizeTest(unittest.TestCase):
+    def test_mean_and_sd_across_runs(self):
+        runs = [{"mae": 1.0, "rmse": 2.0, "r2": 0.5}, {"mae": 3.0, "rmse": 4.0, "r2": 0.7}]
+        self.assertEqual(train.summarize(runs), {"mae": 2.0, "mae_sd": 1.0, "rmse": 3.0, "rmse_sd": 1.0,
+                                                 "r2": 0.6, "r2_sd": 0.1})
+
+    def test_single_run_has_no_spread(self):
+        result = train.summarize([{"mae": 1.0, "rmse": 2.0, "r2": 0.5}])
+        self.assertEqual((result["mae_sd"], result["rmse_sd"], result["r2_sd"]), (0.0, 0.0, 0.0))
+
+
+class TrainCropTest(unittest.TestCase):
+    def test_only_seeded_models_vary_across_seeds(self):
+        rows = panel_rows()
+        rng = np.random.default_rng(0)
+        for feature in train.FEATURES:
+            rows[feature] = rng.normal(size=len(rows))
+        results, predictions, best_models, best, test = train.train_crop(rows, seeds=[1, 2, 3])
+        self.assertEqual(results["baseline"]["rmse_sd"], 0.0)
+        self.assertEqual(results["ridge"]["rmse_sd"], 0.0)
+        self.assertIn(best, ("ridge", "forest", "boosting"))
+        self.assertEqual(len(predictions["forest"]), len(test))
+        if best in train.SEEDED:
+            self.assertEqual(sorted(best_models), [1, 2, 3])
 
 
 class WhatIfRowsTest(unittest.TestCase):

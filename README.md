@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3) and ITD105 final project: charts in ggplot2 and Seaborn, a yield model and a Next.js + FastAPI site</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-blue?style=flat" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -49,7 +49,7 @@ The yield models for ITD105 train once and save every result as JSON in `api/dat
 
 ```sh
 pip install -r ml/requirements.txt
-python ml/train.py               # writes api/data/*.json, about 20 s
+python ml/train.py               # writes api/data/*.json, about 2 min
 ```
 
 The API serves those files on port 4113 ([docs/api.md](docs/api.md)):

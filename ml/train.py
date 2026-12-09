@@ -18,7 +18,10 @@ DATA = ROOT / "data"
 OUT = ROOT / "api" / "data"
 ARTIFACTS = Path(__file__).resolve().parent / "artifacts"
 
-SEED = 42
+# Seeded models are scored on 100 seeds and averaged; seed 42 is kept for importance and the saved model
+SEEDS = range(100)
+REFERENCE_SEED = 42
+SEEDED = ("forest", "boosting")
 TEST_YEARS = (2023, 2024)
 RAIN_STEPS = [-30, -20, -10, 0, 10, 20, 30]
 TEMP_STEPS = [0.0, 0.5, 1.0, 1.5, 2.0]
@@ -61,13 +64,22 @@ def scores(actual, predicted):
     }
 
 
-def make_models():
-    return {
-        "ridge": make_pipeline(StandardScaler(), Ridge(alpha=1.0)),
-        "forest": RandomForestRegressor(n_estimators=400, min_samples_leaf=2, random_state=SEED),
-        "boosting": GradientBoostingRegressor(n_estimators=300, learning_rate=0.05, max_depth=2,
-                                              random_state=SEED),
-    }
+def make_model(key, seed):
+    if key == "ridge":
+        return make_pipeline(StandardScaler(), Ridge(alpha=1.0))
+    if key == "forest":
+        return RandomForestRegressor(n_estimators=400, min_samples_leaf=2, random_state=seed, n_jobs=-1)
+    return GradientBoostingRegressor(n_estimators=300, learning_rate=0.05, max_depth=2, random_state=seed)
+
+
+def summarize(runs):
+    """Mean and standard deviation of each score over several training runs."""
+    out = {}
+    for key in ("mae", "rmse", "r2"):
+        values = [run[key] for run in runs]
+        out[key] = round(float(np.mean(values)), 3)
+        out[f"{key}_sd"] = round(float(np.std(values)), 3)
+    return out
 
 
 def baseline_predict(train, rows):
@@ -89,17 +101,22 @@ def whatif_rows(climate, rain_steps=RAIN_STEPS, temp_steps=TEMP_STEPS):
     return pd.DataFrame(rows)[FEATURES]
 
 
-def train_crop(panel):
-    """Fit every model on one crop. Returns metrics, test predictions, the best model and its name."""
+def train_crop(panel, seeds=SEEDS):
+    """Fit every model on one crop. Returns averaged metrics, mean test predictions,
+    the best model's fitted copies keyed by seed, its name and the test rows."""
     train, test = time_split(panel)
-    results = {"baseline": scores(test["yield_t_ha"], baseline_predict(train, test))}
+    actual = test["yield_t_ha"]
     predictions = {"baseline": baseline_predict(train, test)}
+    results = {"baseline": summarize([scores(actual, predictions["baseline"])])}
     fitted = {}
-    for key, model in make_models().items():
-        model.fit(train[FEATURES], train["yield_t_ha"])
-        predictions[key] = model.predict(test[FEATURES])
-        results[key] = scores(test["yield_t_ha"], predictions[key])
-        fitted[key] = model
+    for key in ("ridge", *SEEDED):
+        # Ridge has no randomness, so one fit gives the same answer as a hundred
+        key_seeds = list(seeds) if key in SEEDED else [REFERENCE_SEED]
+        models = {seed: make_model(key, seed).fit(train[FEATURES], train["yield_t_ha"]) for seed in key_seeds}
+        runs = [model.predict(test[FEATURES]) for model in models.values()]
+        results[key] = summarize([scores(actual, run) for run in runs])
+        predictions[key] = np.mean(runs, axis=0)
+        fitted[key] = models
     best = min(fitted, key=lambda k: results[k]["rmse"])
     return results, predictions, fitted[best], best, test
 
@@ -115,11 +132,12 @@ def build(panel, province_year, monthly, provinces):
 
     for crop, rows in panel.groupby("crop"):
         rows = rows.sort_values(["province", "year"])
-        results, predictions, best_model, best, test = train_crop(rows)
-        models[crop] = best_model
+        results, predictions, best_models, best, test = train_crop(rows)
+        reference = best_models.get(REFERENCE_SEED, next(iter(best_models.values())))
+        models[crop] = reference
 
-        importance = permutation_importance(best_model, test[FEATURES], test["yield_t_ha"],
-                                            n_repeats=20, random_state=SEED)
+        importance = permutation_importance(reference, test[FEATURES], test["yield_t_ha"],
+                                            n_repeats=20, random_state=REFERENCE_SEED)
         ranked = sorted(zip(FEATURES, importance.importances_mean, importance.importances_std),
                         key=lambda item: item[1], reverse=True)
 
@@ -137,9 +155,15 @@ def build(panel, province_year, monthly, provinces):
                            for f, m, s in ranked],
         }
 
-        for province, prov_rows in rows.groupby("province"):
+        # All provinces in one frame so each of the 100 models predicts once per crop
+        by_province = list(rows.groupby("province"))
+        scenarios = pd.concat([whatif_rows(prov_rows[FEATURES].mean()) for _, prov_rows in by_province])
+        mean_grid = np.mean([model.predict(scenarios) for model in best_models.values()], axis=0)
+        cells = len(RAIN_STEPS) * len(TEMP_STEPS)
+
+        for n, (province, prov_rows) in enumerate(by_province):
             climate = prov_rows[FEATURES].mean()
-            grid = best_model.predict(whatif_rows(climate))
+            grid = mean_grid[n * cells:(n + 1) * cells]
             whatif["cells"][f"{province}|{crop}"] = {
                 "actual_mean": round(float(prov_rows["yield_t_ha"].mean()), 3),
                 "base_rain_mm": round(float(climate["rain_annual_mm"]), 1),
@@ -148,7 +172,8 @@ def build(panel, province_year, monthly, provinces):
             }
 
     model_out.update({
-        "seed": SEED,
+        "seeds": len(SEEDS),
+        "reference_seed": REFERENCE_SEED,
         "test_years": list(TEST_YEARS),
         "features": [{"key": f, "label": LABELS[f]} for f in FEATURES],
         "model_names": MODEL_NAMES,
@@ -187,13 +212,14 @@ def main():
     write_json(OUT / "explorer.json", explorer)
     write_json(OUT / "model.json", model_out)
     write_json(OUT / "whatif.json", whatif)
-    write_json(OUT / "run.json", {"trained": date.today().isoformat(), "seed": SEED,
+    write_json(OUT / "run.json", {"trained": date.today().isoformat(), "seeds": len(SEEDS),
+                                  "reference_seed": REFERENCE_SEED,
                                   "rows": len(panel), "test_years": list(TEST_YEARS)})
     joblib.dump(models, ARTIFACTS / "models.joblib")
 
     for crop, info in model_out["crops"].items():
         best = next(m for m in info["metrics"] if m["model"] == info["best"])
-        print(f"{crop}: best {info['best']} (RMSE {best['rmse']}, R2 {best['r2']})")
+        print(f"{crop}: best {info['best']} (RMSE {best['rmse']} ± {best['rmse_sd']}, R2 {best['r2']})")
 
 
 if __name__ == "__main__":
