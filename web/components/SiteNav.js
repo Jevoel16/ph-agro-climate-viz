@@ -1,14 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-export const PAGES = [
-  { href: "/", label: "Overview" },
-  { href: "/explore", label: "Explore" },
-  { href: "/model", label: "Model" },
-  { href: "/what-if", label: "What-if" },
-  { href: "/itd112", label: "ITD112 charts" },
-];
+import { PAGES } from "../lib/pages.js";
 
 export default function SiteNav() {
   const pathname = usePathname();

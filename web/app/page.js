@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NextPage from "../components/NextPage.js";
 
 export default function Home() {
   return (
@@ -38,32 +39,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="pages-h">
-        <h2 id="pages-h">On this site</h2>
-        <div className="table-scroll">
-          <table>
-            <tbody>
-              <tr>
-                <td><Link href="/explore">Explore</Link></td>
-                <td className="text">Yield, rainfall and temperature for any province and crop, and how every variable correlates.</td>
-              </tr>
-              <tr>
-                <td><Link href="/model">Model</Link></td>
-                <td className="text">Four models trained on 2015–2022 and scored on 2023–2024, with the features that mattered.</td>
-              </tr>
-              <tr>
-                <td><Link href="/what-if">What-if</Link></td>
-                <td className="text">Change rainfall by up to 30% or warm a province by up to 2 °C and see the predicted yield.</td>
-              </tr>
-              <tr>
-                <td><Link href="/itd112">ITD112 charts</Link></td>
-                <td className="text">The eight static charts from Stage 2, in ggplot2 and Seaborn.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
       <section aria-labelledby="data-h">
         <h2 id="data-h">Data</h2>
         <ul className="facts">
@@ -94,6 +69,30 @@ export default function Home() {
           </table>
         </div>
       </section>
+
+      <section aria-labelledby="pages-h">
+        <h2 id="pages-h">How to read this site</h2>
+        <p>The pages build on each other. Read them in this order, or use the Next link at the bottom of each one.</p>
+        <ol className="steps">
+          <li>
+            <Link href="/itd112">ITD112 charts</Link>
+            <p>Four charts of the whole dataset, drawn in both R and Python, and what we found in them.</p>
+          </li>
+          <li>
+            <Link href="/explore">Explore</Link>
+            <p>Pick one province and crop and see its yield, rainfall and seasons year by year.</p>
+          </li>
+          <li>
+            <Link href="/model">Model</Link>
+            <p>How well weather and soil predict yield for 2023–2024, years the models never saw.</p>
+          </li>
+          <li>
+            <Link href="/what-if">What-if</Link>
+            <p>Make a province drier, wetter or warmer and read the yield the model expects.</p>
+          </li>
+        </ol>
+      </section>
+      <NextPage from="/" />
     </>
   );
 }

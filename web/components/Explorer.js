@@ -123,16 +123,20 @@ export default function Explorer() {
       </div>
 
       <section aria-labelledby="trend-h">
-        <h2 id="trend-h">{crop} yield and wet-season rain in {province}</h2>
+        <h2 id="trend-h">{crop} yield and wet-season rain in {province}, 2015–2024</h2>
         <figure className="chart">
           <div className="chart-body tall">
             <AsyncView state={years} retry={retryYears}>{(rows) => <YearChart rows={rows} />}</AsyncView>
           </div>
+          <p className="chart-note">
+            The line is yield (left axis), the bars are June–November rain (right axis). Gold bands mark the El Niño
+            years 2015–16, 2019 and 2023–24.
+          </p>
         </figure>
       </section>
 
       <section aria-labelledby="pair-h">
-        <h2 id="pair-h">Rain against yield, and the seasons</h2>
+        <h2 id="pair-h">How {province} compares, and its seasons</h2>
         <div className="grid-2">
           <figure className="chart">
             <figcaption>
@@ -141,6 +145,7 @@ export default function Explorer() {
             <div className="chart-body">
               <AsyncView state={all} retry={retryAll}>{(rows) => <RainScatter rows={rows} province={province} />}</AsyncView>
             </div>
+            <p className="chart-note">Each dot is one province and year. {province} is highlighted.</p>
           </figure>
           <figure className="chart">
             <figcaption>
@@ -149,13 +154,17 @@ export default function Explorer() {
             <div className="chart-body">
               <AsyncView state={monthly} retry={retryMonthly}>{(rows) => <MonthChart rows={rows} />}</AsyncView>
             </div>
+            <p className="chart-note">Bars are rain per month (left axis), the line is mean temperature (right axis).</p>
           </figure>
         </div>
       </section>
 
       <section aria-labelledby="corr-h">
         <h2 id="corr-h">Which variables move together</h2>
-        <p>Pearson r over all 160 province-years. Green is positive, brown is negative.</p>
+        <p>
+          Each cell is the Pearson r between two variables over all 160 province-years, from −1 to 1. Green means both
+          rise together, brown means one falls as the other rises, and the darker the cell, the stronger the link.
+        </p>
         <figure className="chart">
           <AsyncView state={corr} retry={retryCorr}>{(data) => <Correlation data={data} />}</AsyncView>
         </figure>
