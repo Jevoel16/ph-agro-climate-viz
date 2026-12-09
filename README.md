@@ -4,7 +4,7 @@
 <p align="center">ITD112 case study (Group 3) and ITD105 final project: charts in ggplot2 and Seaborn, a yield model and a Next.js + FastAPI site</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.2.0-blue?style=flat" alt="Version 1.2.0">
+  <img src="https://img.shields.io/badge/version-1.2.1-blue?style=flat" alt="Version 1.2.1">
   <img src="https://img.shields.io/badge/platform-R%20%7C%20Python-lightgrey?style=flat" alt="Platform: R and Python">
 </p>
 
@@ -45,7 +45,7 @@ Rscript r/charts.R               # 4 ggplot2/pheatmap PNGs in outputs/r
 python -m unittest discover -s tests
 ```
 
-The yield models for ITD105 train once and save every result as JSON in `api/data`, so nothing trains during a demo. To retrain:
+The yield models for ITD105 train once and save every result as JSON in `api/data`, so nothing trains during a demo. The random forest and gradient boosting are trained on 100 seeds (0–99), and the scores the site shows are the mean ± SD over those runs. To retrain:
 
 ```sh
 pip install -r ml/requirements.txt
